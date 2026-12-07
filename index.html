@@ -951,11 +951,11 @@ body.opened .hero-seq > *:nth-child(5){transition-delay:.78s}
     <div class="panel">
       <div class="field">
         <label for="gName">Nama anda</label>
-        <input id="gName" type="text" autocomplete="name" placeholder="Nama anda">
+        <input id="gName" type="text" autocomplete="name" maxlength="100" placeholder="Nama anda">
       </div>
       <div class="field">
         <label for="gMsg">Ucapan &amp; doa</label>
-        <textarea id="gMsg" placeholder="Tulis ucapan anda…"></textarea>
+        <textarea id="gMsg" maxlength="1000" placeholder="Tulis ucapan anda…"></textarea>
       </div>
       <button class="btn" id="gSend">Hantar Ucapan</button>
       <div class="wall-wrap">
@@ -1119,7 +1119,7 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
 <div class="panel">
       <div class="field">
         <label for="rsvpName">Nama anda</label>
-        <input id="rsvpName" type="text" autocomplete="name" placeholder="Nama anda">
+        <input id="rsvpName" type="text" autocomplete="name" maxlength="100" placeholder="Nama anda">
       </div>
       <div class="field">
         <label for="rsvpCount">Bilangan tetamu</label>
@@ -1129,11 +1129,11 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
           <option value="3">3 orang</option>
           <option value="4">4 orang</option>
           <option value="5">5 orang</option>
-           <option value="5">6 orang</option>
-           <option value="5">7 orang</option>
-           <option value="5">8 orang</option>
-           <option value="5">9 orang</option>
-           <option value="5">10 orang</option>
+           <option value="6">6 orang</option>
+           <option value="7">7 orang</option>
+           <option value="8">8 orang</option>
+           <option value="9">9 orang</option>
+           <option value="10">10 orang</option>
         </select>
       </div>
       <div class="check-row">
@@ -1227,8 +1227,10 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
   });
 
   /* ── countdown ── */
-  var TARGET = new Date('2027-05-22T20:00:00+08:00').getTime();
-  if(/[?&]married=1/.test(location.search)) TARGET = Date.now() - 1000;   // preview the after state
+  var eventStart = new Date('2027-05-22T20:00:00+08:00').getTime();
+  var preview = new URLSearchParams(location.search);
+  var target = preview.get('married') === '1' ? Date.now() - 1000 : eventStart;
+  var countdown = document.querySelector('.count');
   function pad(n){ return String(Math.max(0,n)).padStart(2,'0'); }
   var marriedShown = false;
   function celebrate(){
@@ -1250,12 +1252,13 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
   function showMarried(){
     if(marriedShown) return;
     marriedShown = true;
-    var c = document.querySelector('.count');
-    if(!c) return;
+    var c = countdown;
     c.classList.remove('daydone');
     c.classList.add('married');
+    c.removeAttribute('aria-label');
     c.innerHTML = '<div class="married-title">Kami dah kahwin 💕</div>' +
                   '<div class="married-sub">Terima kasih kerana meraikan hari bahagia kami</div>';
+    if(reduce) return;
     // burst when the guest actually sees it, not while it is off-screen
     if('IntersectionObserver' in window){
       var io = new IntersectionObserver(function(entries){
@@ -1267,15 +1270,19 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
     } else { celebrate(); }
   }
   function tick(){
-    var d = TARGET - Date.now();
-    if(d <= 0){ showMarried(); return; }
+    var d = target - Date.now();
+    if(d <= 0){
+      clearInterval(countdownTimer);
+      showMarried();
+      return;
+    }
+    if(countdown.classList.contains('daydone')) return;
     var s = Math.floor(d/1000);
     $('cd').textContent = pad(Math.floor(s/86400));
     $('ch').textContent = pad(Math.floor(s%86400/3600));
     $('cm').textContent = pad(Math.floor(s%3600/60));
     $('cs').textContent = pad(s%60);
   }
-  tick(); setInterval(tick, 1000);
 
   /* ── day mode: the card knows it's the wedding day ── */
   (function(){
@@ -1283,19 +1290,15 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
     function myDay(d){
       return new Intl.DateTimeFormat('en-CA',{timeZone:MY,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
     }
-    var now = new Date();
-    var today = myDay(now);
-    var force = /[?&]day=1\b/.test(location.search);
-    if (today === '2027-05-22' || force){
+    var today = myDay(new Date());
+    if (today === myDay(new Date(eventStart)) || preview.get('day') === '1'){
       document.body.classList.add('day-mode');
       var badge = $('dayBadge');
-      if (badge){ badge.hidden = false; badge.textContent = force ? 'Hari Ini' : 'Hari Ini'; }
-      var count = document.querySelector('.count');
-      if (count){
-        count.classList.add('daydone');
-        count.innerHTML = '<div class="n">Alhamdulillah, hari yang dinanti telah tiba</div>' +
-                          '<div class="l" style="display:block;font-size:11.5px;color:#8A6A22;margin-top:6px">Majlis bermula 8:00 malam</div>';
-      }
+      if (badge){ badge.hidden = false; badge.textContent = 'Hari Ini'; }
+      countdown.classList.add('daydone');
+      countdown.removeAttribute('aria-label');
+      countdown.innerHTML = '<div class="n">Alhamdulillah, hari yang dinanti telah tiba</div>' +
+                            '<div class="l" style="display:block;font-size:11.5px;color:#8A6A22;margin-top:6px">Majlis bermula 8:00 malam</div>';
       var venue = document.querySelector('.cover-venue');
       if (venue && !document.querySelector('.day-note')){
         var note = document.createElement('p');
@@ -1305,6 +1308,8 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
       }
     }
   })();
+  var countdownTimer = setInterval(tick, 1000);
+  tick();
 
   /* ── calendar (.ics generated client-side) ── */
   $('icsBtn').addEventListener('click', function(){
@@ -1432,30 +1437,32 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
     }
   });
 
-  /* ── guestbook (local, works offline; Code.gs remains optional) ── */
+  /* ── Google Sheets submissions ── */
   var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZgwF8ZvOCAmrw93UH8xrX42aeZa0VWwqT_KlbEUkU7wxddRIeLUqQevdDfGaxI8hO/exec';
-  var wallSource = null;   // messages pulled from the Google Sheet
-  function sendToSheet(payload){
+  var sendingMessage = 'Sedang dihantar…';
+  var unconfirmedMessage = 'Penghantaran belum disahkan. Sila cuba lagi.';
+  async function sendToSheet(payload){
+    var controller = new AbortController();
+    var timeout = setTimeout(function(){ controller.abort(); }, 20000);
     try{
-      return fetch(GOOGLE_SCRIPT_URL, {
+      var response = await fetch(GOOGLE_SCRIPT_URL, {
         method:'POST',
-        keepalive: true,                       // survives navigation / closing
-        body: JSON.stringify(payload)          // text/plain → no CORS preflight
-      }).then(function(r){ return r.json(); }).catch(function(){
-        try{ fetch(GOOGLE_SCRIPT_URL, {method:'POST', mode:'no-cors', body: JSON.stringify(payload)}); }catch(e){}
-        return {success:true, offline:true};
+        keepalive:true,
+        signal:controller.signal,
+        body:JSON.stringify(payload)
       });
-    }catch(e){ return Promise.resolve({success:false}); }
+      if(!response.ok || (await response.json())?.success !== true){
+        throw new Error('Sheet did not confirm the submission');
+      }
+    }finally{
+      clearTimeout(timeout);
+    }
   }
+
+  /* ── guestbook wall ── */
   var KEY = 'kadnikah.messages.v2';
   try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY + '.seeded'); }catch(e){}
 
-  function loadMsgs(){
-    try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ return []; }
-  }
-  function saveMsgs(list){
-    try{ localStorage.setItem(KEY, JSON.stringify(list.slice(-60))); }catch(e){}
-  }
   function msgNode(m, i){
     var div = document.createElement('div');
     div.className = 'msg';
@@ -1465,8 +1472,7 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
     div.appendChild(who); div.appendChild(what);
     return div;
   }
-  function renderMsgs(){
-    var list = (wallSource || []).slice();
+  function renderMsgs(list){
     var box = $('gList'), track = $('gTrack');
     track.innerHTML = '';
     if(!list.length){
@@ -1486,39 +1492,57 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
     track.style.animationDuration = Math.max(18, list.length * 3.4) + 's';
     setTimeout(function(){ box.classList.add('in'); }, 120);
   }
-  fetch(GOOGLE_SCRIPT_URL, {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(list){
-    if(Array.isArray(list)){
-      wallSource = list.map(function(m){ return {name:m.name || 'Tetamu', text:m.comment || '', at:''}; });
-      renderMsgs();
+  var wallRequest = 0;
+  async function refreshWall(){
+    var request = ++wallRequest;
+    try{
+      var response = await fetch(GOOGLE_SCRIPT_URL, {cache:'no-store'});
+      if(!response.ok) return;
+      var list = await response.json();
+      if(request === wallRequest && Array.isArray(list)){
+        renderMsgs(list.filter(Boolean).map(function(m){
+          return {name:m.name || 'Tetamu', text:m.comment || ''};
+        }));
+      }
+    }catch(e){}
+  }
+  renderMsgs([]);
+  refreshWall();
+
+  var gSend = $('gSend'), gName = $('gName'), gMsg = $('gMsg');
+  var guestbookConfirmation;
+  gSend.addEventListener('click', async function(){
+    if(gSend.disabled) return;
+    var name = gName.value.trim();
+    var text = gMsg.value.trim();
+    if(!name){ toast('Sila isi nama anda'); gName.focus(); return; }
+    if(!text){ toast('Sila tulis ucapan anda'); gMsg.focus(); return; }
+
+    clearTimeout(guestbookConfirmation);
+    gSend.classList.remove('done');
+    gSend.disabled = gName.readOnly = gMsg.readOnly = true;
+    gSend.textContent = sendingMessage;
+    try{
+      await sendToSheet({type:'guestbook', name:name, comment:text});
+    }catch(e){
+      gSend.textContent = 'Hantar Ucapan';
+      toast(unconfirmedMessage);
+      return;
+    }finally{
+      gSend.disabled = gName.readOnly = gMsg.readOnly = false;
     }
-  }).catch(function(){});
-  var gBusy = false;
-  $('gSend').addEventListener('click', function(){
-    if(gBusy) return;                           // one tap = one message
-    var name = $('gName').value.trim();
-    var text = $('gMsg').value.trim();
-    if(!name){ toast('Sila isi nama anda'); $('gName').focus(); return; }
-    if(!text){ toast('Sila tulis ucapan anda'); $('gMsg').focus(); return; }
-    gBusy = true;
 
-    if(wallSource) wallSource.unshift({name:name, text:text, at:''});
-
-    // instant feedback, then send quietly
-    $('gName').value = '';
-    $('gMsg').value = '';
-    renderMsgs();
+    gName.value = '';
+    gMsg.value = '';
     toast('Terima kasih atas ucapan ' + name);
-    var btn = $('gSend');
-    btn.textContent = '✓ Dihantar';
-    btn.classList.add('done');
-    setTimeout(function(){ btn.textContent = 'Hantar Ucapan'; btn.classList.remove('done'); }, 1800);
-
-    sendToSheet({type:'guestbook', name:name, comment:text})
-      .then(function(res){ if(!(res && res.success)) console.warn('ucapan tidak sampai ke sheet'); })
-      .catch(function(){})
-      .then(function(){ gBusy = false; });
+    gSend.textContent = '✓ Dihantar';
+    gSend.classList.add('done');
+    guestbookConfirmation = setTimeout(function(){
+      gSend.textContent = 'Hantar Ucapan';
+      gSend.classList.remove('done');
+    }, 1800);
+    refreshWall();
   });
-  renderMsgs();
 
   /* ── ucapan wall: drifts by itself, and you can scroll it by hand ── */
   (function(){
@@ -1605,41 +1629,45 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
 
   /* ── RSVP ── */
   var RKEY = 'kadnikah.rsvp.v2';
-  var rsvpBusy = false;
-  function resetRsvpForm(){
-    $('rsvpName').value = '';
-    $('rsvpCount').value = '1';
-    $('btnHadir').classList.remove('on');
-    $('btnTidak').classList.remove('on');
-    $('rsvpState').textContent = '';
-  }
-  function setRsvp(choice){
-    if(rsvpBusy) return;                       // one tap = one record
-    var name = $('rsvpName').value.trim();
-    if(!name){ toast('Sila isi nama anda'); $('rsvpName').focus(); return; }
-    var rec = {name:name, choice:choice, count:$('rsvpCount').value, at:new Date().toISOString()};
-    rsvpBusy = true;
+  var rsvpName = $('rsvpName'), rsvpCount = $('rsvpCount'), rsvpState = $('rsvpState');
+  var btnHadir = $('btnHadir'), btnTidak = $('btnTidak');
+  async function setRsvp(choice){
+    if(btnHadir.disabled) return;
+    var name = rsvpName.value.trim();
+    if(!name){ toast('Sila isi nama anda'); rsvpName.focus(); return; }
+    var attending = choice === 'hadir';
+    var count = attending ? Number(rsvpCount.value) : 0;
+    var status = attending ? 'HADIR' : 'TIDAK HADIR';
+    btnHadir.disabled = btnTidak.disabled = rsvpCount.disabled = rsvpName.readOnly = true;
+    rsvpState.textContent = sendingMessage;
+    try{
+      await sendToSheet({type:'rsvp', name:name, count:count, status:status});
+    }catch(e){
+      rsvpState.textContent = unconfirmedMessage;
+      toast(unconfirmedMessage);
+      return;
+    }finally{
+      btnHadir.disabled = btnTidak.disabled = rsvpCount.disabled = rsvpName.readOnly = false;
+    }
 
-    // respond instantly — the sheet closes before the network is even touched
-    try{ localStorage.setItem(RKEY, JSON.stringify(rec)); }catch(e){}
+    try{ localStorage.setItem(RKEY, JSON.stringify({name:name, choice:choice, count:count, at:new Date().toISOString()})); }catch(e){}
     toast('RSVP dihantar — terima kasih ' + name);
-    resetRsvpForm();
-    closeSheet();
-
-    // then send quietly in the background
-    sendToSheet({type:'rsvp', name:name, count:rec.count, status: choice === 'hadir' ? 'HADIR' : 'TIDAK HADIR'})
-      .then(function(res){ if(!(res && res.success)) console.warn('RSVP tidak sampai ke sheet'); })
-      .catch(function(){})
-      .then(function(){ rsvpBusy = false; });
+    rsvpName.value = '';
+    rsvpCount.value = '1';
+    btnHadir.classList.remove('on');
+    btnTidak.classList.remove('on');
+    rsvpState.textContent = '';
+    if(!sheetWrap.hidden && !$('pane-rsvp').classList.contains('hidden')) closeSheet();
   }
-  $('btnHadir').addEventListener('click', function(){ setRsvp('hadir'); });
-  $('btnTidak').addEventListener('click', function(){ setRsvp('tidak'); });
+  btnHadir.addEventListener('click', function(){ setRsvp('hadir'); });
+  btnTidak.addEventListener('click', function(){ setRsvp('tidak'); });
   try{
     var saved = JSON.parse(localStorage.getItem(RKEY) || 'null');
     if(saved && saved.name){
-      $('rsvpName').value = saved.name;
-      $('btnHadir').classList.toggle('on', saved.choice === 'hadir');
-      $('btnTidak').classList.toggle('on', saved.choice === 'tidak');
+      rsvpName.value = saved.name;
+      if(saved.choice === 'hadir' && saved.count >= 1 && saved.count <= 10) rsvpCount.value = saved.count;
+      btnHadir.classList.toggle('on', saved.choice === 'hadir');
+      btnTidak.classList.toggle('on', saved.choice === 'tidak');
     }
   }catch(e){}
 
@@ -1753,25 +1781,34 @@ Sempurnakanlah agama mereka melalui ikatan perkahwinan ini dan jadikanlah rumah 
   /* ── modal sheet ── */
   var sheetWrap = $('sheetWrap'), sheetTitle = $('sheetTitle'), sheetBody = $('sheetBody');
   var lastFocus = null;
+  var sheetOpenFrame = 0, sheetHideTimer = 0;
   function openSheet(name){
     var pane = $('pane-' + name);
     if(!pane) return;
+    clearTimeout(sheetHideTimer);
+    sheetHideTimer = 0;
+    cancelAnimationFrame(sheetOpenFrame);
     Array.prototype.forEach.call(document.querySelectorAll('.pane'), function(p){ p.classList.add('hidden'); });
     pane.classList.remove('hidden');
     sheetTitle.textContent = pane.dataset.title || '';
     lastFocus = document.activeElement;
     sheetWrap.hidden = false;
     // next frame so the transition runs
-    requestAnimationFrame(function(){ sheetWrap.classList.add('open'); });
+    sheetOpenFrame = requestAnimationFrame(function(){ sheetWrap.classList.add('open'); });
     sheetBody.scrollTop = 0;
     var sheet = sheetWrap.querySelector('.sheet');
     sheet.focus({preventScroll:true});
     document.body.style.overflow = 'hidden';
   }
   function closeSheet(){
+    if(sheetWrap.hidden || sheetHideTimer) return;
+    cancelAnimationFrame(sheetOpenFrame);
     sheetWrap.classList.remove('open');
     document.body.style.overflow = '';
-    setTimeout(function(){ sheetWrap.hidden = true; }, 340);
+    sheetHideTimer = setTimeout(function(){
+      sheetWrap.hidden = true;
+      sheetHideTimer = 0;
+    }, 340);
     if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-modal]'), function(btn){
