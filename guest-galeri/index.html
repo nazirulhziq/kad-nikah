@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FBF8F3">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FBF8F3'/%3E%3Cpath d='M16 25C13 22.6 6 18 6 11.6 6 8.2 8.6 6 11.6 6c1.8 0 3.4.9 4.4 2.3C17 6.9 18.6 6 20.4 6 23.4 6 26 8.2 26 11.6 26 18 19 22.6 16 25z' fill='%236B4E9E'/%3E%3C/svg%3E">
+    <title>Haziq &amp; Jaynina | Galeri Memori</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Scheherazade+New:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+
+        :root {
+            /* Palet kad-nikah: paper + plum + emas */
+            --paper: #FBF8F3;
+            --paper-2: #F4EEE4;
+            --card: #FFFFFF;
+            --ink: #2E2A26;
+            --muted: #6B6259;
+            --plum: #6B4E9E;
+            --plum-strong: #573E86;
+            --plum-soft: #AF99DB;
+            --gold: #A9863F;
+            --gold-light: #D9C39A;
+            --line: rgba(107,78,158,.16);
+
+            --font-arabic: 'Scheherazade New', serif;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --font-script: 'Great Vibes', cursive;
+
+            --ease-out: cubic-bezier(.215,.61,.355,1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { background: #EDE6DA; -webkit-text-size-adjust: 100%; }
+
+        /* Kad berbingkai — paper + plum + emas, sama seperti kad jemputan */
+        body {
+            font-family: var(--font-body);
+            color: var(--ink);
+            background:
+                radial-gradient(120% 26% at 6% 2%,   rgba(232,196,168,.50) 0%, rgba(232,196,168,0) 62%),
+                radial-gradient(110% 24% at 98% 14%, rgba(178,150,214,.30) 0%, rgba(178,150,214,0) 64%),
+                radial-gradient(120% 26% at 2% 38%,  rgba(226,168,186,.26) 0%, rgba(226,168,186,0) 66%),
+                radial-gradient(120% 28% at 98% 58%, rgba(214,186,138,.34) 0%, rgba(214,186,138,0) 66%),
+                radial-gradient(130% 26% at 6% 80%,  rgba(178,150,214,.22) 0%, rgba(178,150,214,0) 68%),
+                linear-gradient(180deg, #FDF6EC 0%, #FAF0E2 34%, #F7EDDF 64%, #FBF3E7 100%);
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 104px;
+            line-height: 1.65;
+            position: relative;
+            z-index: 0;
+            overflow-x: hidden;
+            border-left: 1px solid rgba(169,134,63,.42);
+            border-right: 1px solid rgba(169,134,63,.42);
+            box-shadow: 0 26px 60px rgba(46,42,38,.18);
+        }
+
+        /* garis bingkai dalam — "card border" seperti kad jemputan */
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(169,134,63,.26);
+            border-radius: 16px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        @media (max-width: 480px) {
+            body { border-left: none; border-right: none; box-shadow: none; }
+            body::before { inset: 6px; border-radius: 12px; }
+        }
+
+        /* ══ Hiasan: daun, bunga, kelopak, rama-rama (gaya kad-nikah) ══ */
+        .garden {
+            position: fixed;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; max-width: 480px;
+            height: 100vh; height: 100dvh;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .leaves, .flowers, .flutter, .ambient { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+        /* daun gugur */
+        .leaf { position: absolute; color: rgba(176,138,74,.42); animation: leafDrift ease-in-out infinite; will-change: transform; }
+        .leaf svg { display: block; width: 100%; height: auto; }
+        .leaf.L2, .leaf.L5, .leaf.L7 { color: rgba(140,112,150,.34); }
+        .leaf.L3, .leaf.L6 { color: rgba(198,150,120,.36); }
+        .leaf.L1 { animation-duration: 19s; animation-delay: -3s; }
+        .leaf.L2 { animation-duration: 24s; animation-delay: -9s; }
+        .leaf.L3 { animation-duration: 21s; animation-delay: -14s; }
+        .leaf.L4 { animation-duration: 27s; animation-delay: -5s; }
+        .leaf.L5 { animation-duration: 18s; animation-delay: -11s; }
+        .leaf.L6 { animation-duration: 25s; animation-delay: -17s; }
+        .leaf.L7 { animation-duration: 22s; animation-delay: -7s; }
+        .leaf.L8 { animation-duration: 29s; animation-delay: -20s; }
+        @keyframes leafDrift {
+            0%  { transform: translate3d(0,-18px,0) rotate(-14deg); opacity: .28; }
+            35% { transform: translate3d(16px,16px,0) rotate(22deg); opacity: .7; }
+            70% { transform: translate3d(-10px,34px,0) rotate(-6deg); opacity: .55; }
+            100%{ transform: translate3d(0,-18px,0) rotate(-14deg); opacity: .28; }
+        }
+
+        /* bunga terapung */
+        .fl { position: absolute; color: rgba(233,185,198,.55); animation: flowerDrift ease-in-out infinite; will-change: transform; }
+        .fl svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 3px rgba(46,42,38,.07)); }
+        .fl:nth-child(3n+1) { color: rgba(199,179,224,.5); }
+        .fl:nth-child(3n+2) { color: rgba(242,220,192,.62); }
+        .fl:nth-child(4n)   { color: rgba(231,160,176,.48); }
+        .fl.F1  { animation-duration: 17s;   animation-delay: -3s; }
+        .fl.F2  { animation-duration: 21s;   animation-delay: -8s; }
+        .fl.F3  { animation-duration: 19s;   animation-delay: -13s; }
+        .fl.F4  { animation-duration: 24s;   animation-delay: -5s; }
+        .fl.F5  { animation-duration: 16s;   animation-delay: -11s; }
+        .fl.F6  { animation-duration: 22s;   animation-delay: -17s; }
+        .fl.F7  { animation-duration: 18s;   animation-delay: -2s; }
+        .fl.F8  { animation-duration: 26s;   animation-delay: -9s; }
+        .fl.F9  { animation-duration: 20s;   animation-delay: -15s; }
+        .fl.F10 { animation-duration: 23s;   animation-delay: -6s; }
+        .fl.F11 { animation-duration: 17.5s; animation-delay: -12s; }
+        .fl.F12 { animation-duration: 25s;   animation-delay: -19s; }
+        .fl.F13 { animation-duration: 18.5s; animation-delay: -7s; }
+        .fl.F14 { animation-duration: 27s;   animation-delay: -21s; }
+        @keyframes flowerDrift {
+            0%  { transform: translate3d(0,-16px,0) rotate(-10deg) scale(.96); opacity: .35; }
+            30% { transform: translate3d(14px,14px,0) rotate(16deg) scale(1.04); opacity: .72; }
+            65% { transform: translate3d(-12px,30px,0) rotate(-14deg) scale(1); opacity: .55; }
+            100%{ transform: translate3d(0,-16px,0) rotate(-10deg) scale(.96); opacity: .35; }
+        }
+
+        /* rama-rama terbang */
+        .fslot { position: absolute; transform: translate3d(var(--ax,0px),var(--ay,0px),0);
+            transition: transform .55s cubic-bezier(.215,.61,.355,1); will-change: transform; }
+        .fslot svg { display: block; width: 100%; height: auto; }
+        .wings { transform-origin: 50% 50%; animation: bflyFlap .34s ease-in-out infinite alternate; }
+        .bfly { display: block; opacity: .94; filter: drop-shadow(0 3px 5px rgba(46,42,38,.14)); }
+        .fslot:nth-child(1) .bfly { animation: flyW1 24s ease-in-out infinite alternate; }
+        .fslot:nth-child(2) .bfly { animation: flyW2 30s ease-in-out infinite alternate; }
+        .fslot:nth-child(3) .bfly { animation: flyW3 27s ease-in-out infinite alternate; }
+        .fslot:nth-child(4) .bfly { animation: flyW1 33s ease-in-out infinite alternate-reverse; }
+        .fslot:nth-child(5) .bfly { animation: flyW2 25s ease-in-out infinite alternate-reverse; }
+        .fslot:nth-child(6) .bfly { animation: flyW3 36s ease-in-out infinite alternate; }
+        .fslot:nth-child(even) .wings { animation-duration: .42s; }
+        @keyframes bflyFlap { from { transform: scaleX(1); } to { transform: scaleX(.68); } }
+        @keyframes flyW1 {
+            0%   { transform: translate3d(0,0,0) rotate(-8deg); }
+            50%  { transform: translate3d(-46px,-26px,0) rotate(6deg); }
+            100% { transform: translate3d(24px,-52px,0) rotate(-5deg); }
+        }
+        @keyframes flyW2 {
+            0%   { transform: translate3d(0,0,0) rotate(7deg); }
+            50%  { transform: translate3d(38px,22px,0) rotate(-7deg); }
+            100% { transform: translate3d(-30px,44px,0) rotate(9deg); }
+        }
+        @keyframes flyW3 {
+            0%   { transform: translate3d(0,0,0) rotate(-4deg); }
+            50%  { transform: translate3d(-34px,30px,0) rotate(10deg); }
+            100% { transform: translate3d(42px,-18px,0) rotate(-9deg); }
+        }
+
+        /* cahaya lembut + kelopak */
+        .wisp { position: absolute; border-radius: 50%; filter: blur(24px); opacity: .5;
+            background: radial-gradient(circle, rgba(175,153,219,.55), rgba(175,153,219,0) 70%); }
+        .wisp.w1 { width: 190px; height: 190px; top: 8%;  left: -18%; animation: wispDrift 26s ease-in-out infinite; }
+        .wisp.w2 { width: 150px; height: 150px; top: 46%; right: -16%; animation: wispDrift 32s ease-in-out infinite reverse;
+            background: radial-gradient(circle, rgba(217,195,154,.5), rgba(217,195,154,0) 70%); }
+        .wisp.w3 { width: 220px; height: 220px; top: 74%; left: -12%; animation: wispDrift 38s ease-in-out infinite; }
+        @keyframes wispDrift {
+            0%,100% { transform: translate3d(0,0,0) scale(1); }
+            50%     { transform: translate3d(70px,-26px,0) scale(1.15); }
+        }
+        .petal { position: absolute; width: 22px; color: rgba(107,78,158,.42);
+            animation: petalFloat ease-in-out infinite; will-change: transform; }
+        .petal svg { width: 100%; height: auto; display: block; }
+        .petal:nth-child(even) { color: rgba(169,134,63,.45); }
+        .petal.p1 { left: 6%;  top: 6%;  animation-duration: 13s; animation-delay: -2s;  width: 20px; }
+        .petal.p2 { left: 86%; top: 15%; animation-duration: 16s; animation-delay: -7s;  width: 15px; }
+        .petal.p3 { left: 12%; top: 29%; animation-duration: 15s; animation-delay: -11s; width: 24px; }
+        .petal.p4 { left: 82%; top: 44%; animation-duration: 18s; animation-delay: -4s;  width: 17px; }
+        .petal.p5 { left: 8%;  top: 61%; animation-duration: 14s; animation-delay: -9s;  width: 21px; }
+        .petal.p6 { left: 88%; top: 78%; animation-duration: 17s; animation-delay: -13s; width: 14px; }
+        .petal.p7 { left: 74%; top: 92%; animation-duration: 15s; animation-delay: -6s;  width: 19px; }
+        .petal.p8 { left: 16%; top: 87%; animation-duration: 19s; animation-delay: -15s; width: 16px; }
+        @keyframes petalFloat {
+            0%   { transform: translate3d(0,0,0) rotate(0deg); opacity: .55; }
+            25%  { transform: translate3d(14px,-16px,0) rotate(28deg); opacity: .95; }
+            50%  { transform: translate3d(-6px,12px,0) rotate(-16deg); opacity: .7; }
+            75%  { transform: translate3d(10px,-8px,0) rotate(20deg); opacity: .9; }
+            100% { transform: translate3d(0,0,0) rotate(0deg); opacity: .55; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+            .leaf, .fl { animation: none !important; opacity: .3; }
+            .petal, .wisp, .bfly, .wings, .fslot .bfly { animation: none !important; display: none; }
+        }
+
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn .35s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* ── Hero (paper, nama script plum — gaya sampul kad) ───── */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 50px 28px 54px;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(90% 55% at 50% 0%, rgba(175,153,219,.20) 0%, transparent 70%),
+                radial-gradient(70% 45% at 100% 100%, rgba(217,195,154,.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; top: -44px; right: -44px;
+            width: 170px; height: 170px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(175,153,219,.20), rgba(175,153,219,0) 70%);
+            pointer-events: none;
+        }
+        .hero > * { position: relative; z-index: 1; }
+
+        .bismillah {
+            font-family: var(--font-arabic);
+            font-size: 20px;
+            color: var(--plum-strong);
+            margin-bottom: 14px;
+        }
+
+        .eyebrow {
+            font-size: .62rem;
+            letter-spacing: .38em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            opacity: .95;
+        }
+
+        .fleuron {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            margin: 18px 0;
+            color: var(--gold);
+            font-size: .95rem;
+        }
+        .fleuron::before, .fleuron::after {
+            content: '';
+            height: 1px;
+            width: 66px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+        }
+
+        /* Susun atur muka depan — ikut kad jemputan (jenis & saiz huruf sama) */
+        .cover-names {
+            font-family: var(--font-script);
+            font-size: clamp(34px, 9.6vw, 44px);
+            line-height: 1.12;
+            color: var(--plum-strong);
+            margin: 12px 0 2px;
+            text-shadow: 0 1px 0 #fff;
+        }
+        .cover-names .nm { display: block; white-space: nowrap; }
+        .cover-amp {
+            display: block;
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 22px;
+            color: var(--gold);
+            margin: 2px 0;
+        }
+        .cover-date {
+            font-family: var(--font-heading);
+            font-size: 15px;
+            color: var(--ink);
+            margin-top: 12px;
+        }
+        .cover-venue {
+            display: block;
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 2px;
+            line-height: 1.5;
+        }
+        .date-hijri {
+            display: block;
+            margin-top: 6px;
+            font-size: 12px;
+            font-style: italic;
+            color: var(--muted);
+        }
+        .hero .eyebrow { font-size: 10px; letter-spacing: .42em; font-weight: 600; }
+
+        .hero-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 17px 24px;
+            border-radius: 999px;
+            font-family: var(--font-body);
+            font-size: .92rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: transform .2s var(--ease-out), box-shadow .2s ease, background .2s;
+            width: 100%;
+        }
+        .btn:active { transform: scale(.98); }
+
+        .btn-light {
+            background: linear-gradient(135deg, var(--plum) 0%, var(--plum-strong) 100%);
+            color: #fff;
+            box-shadow: 0 10px 26px rgba(107,78,158,.30);
+        }
+        .btn-outline {
+            background: rgba(255,255,255,.6);
+            color: var(--plum-strong);
+            border: 1px solid var(--line);
+        }
+        .btn-outline:hover { background: rgba(107,78,158,.06); }
+        .btn-maroon {
+            background: linear-gradient(135deg, var(--plum) 0%, var(--plum-strong) 100%);
+            color: #fff;
+            box-shadow: 0 10px 26px rgba(107,78,158,.30);
+        }
+
+        /* ── Bahagian ─────────────────────────────────────────── */
+        .section { padding: 44px 24px; position: relative; }
+        .section.blush, .section.tint { background: transparent; }
+
+        .sec-title {
+            font-family: var(--font-heading);
+            font-size: 1.55rem;
+            line-height: 1.25;
+            color: var(--ink);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .sec-sub {
+            text-align: center;
+            font-size: .84rem;
+            color: var(--muted);
+            line-height: 1.75;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .invite-text {
+            font-size: .88rem;
+            line-height: 1.9;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 16px;
+        }
+        .invite-text .en {
+            display: block;
+            margin-top: 12px;
+            font-size: .78rem;
+            font-style: italic;
+            color: var(--muted);
+        }
+
+        .cards { display: grid; gap: 14px; margin-top: 20px; }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(46,42,38,.05);
+        }
+        .info-card i { color: var(--gold); font-size: 1.05rem; margin-bottom: 9px; display: inline-block; }
+        .info-card h3 {
+            font-family: var(--font-body);
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .info-card .big {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--ink);
+        }
+        .info-card .small { font-size: .82rem; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+
+        /* Chip nama bingkai — "cara pilih bingkai" */
+        .frame-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 24px 0 28px;
+        }
+        .chip {
+            font-size: .74rem;
+            padding: 11px 18px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            color: var(--plum-strong);
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .chip:hover { border-color: var(--gold); }
+        .chip.active {
+            background: linear-gradient(135deg, var(--plum), var(--plum-strong));
+            border-color: transparent;
+            color: #fff;
+        }
+
+        /* ── Memori terkini (foto bertaburan) ─────────────────── */
+        .scatter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 22px 0 8px;
+            min-height: 170px;
+            padding: 10px 12px 0;
+        }
+        .scatter .ph {
+            width: 40%;
+            margin: 0 -13px;
+            box-shadow: 0 12px 28px rgba(46,42,38,.16);
+        }
+        .scatter .ph .overlay,
+        .scatter .ph .ph-tag { display: none; }
+
+        .scatter-empty {
+            font-size: .82rem;
+            color: var(--muted);
+            font-style: italic;
+            padding: 26px 0;
+            text-align: center;
+        }
+
+        /* ── Bingkai (gaya) ───────────────────────────────────── */
+        /* Kad segera (Polaroid): tepi putih, muka foto persegi, jalur tulisan tangan di bawah */
+        .ph {
+            position: relative;
+            display: block;
+            padding: 11px 11px 50px;
+            border-radius: 4px;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(46,42,38,.10), 0 10px 24px rgba(46,42,38,.13);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .gallery .ph:nth-child(4n+1) { transform: rotate(-1.2deg); }
+        .gallery .ph:nth-child(4n+2) { transform: rotate(.9deg); }
+        .gallery .ph:nth-child(4n+3) { transform: rotate(-.6deg); }
+        .gallery .ph:nth-child(4n+4) { transform: rotate(1.4deg); }
+        .gallery .ph:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 2px 4px rgba(46,42,38,.12), 0 16px 32px rgba(46,42,38,.18); }
+
+        /* jalur pita kertas (washi tape) di atas setiap kad */
+        .ph:not(.ph--frame-none)::before {
+            content: "";
+            position: absolute;
+            top: -9px; left: 50%;
+            width: 62px; height: 18px;
+            transform: translateX(-50%) rotate(-2deg);
+            background: linear-gradient(135deg, rgba(217,195,154,.95), rgba(169,134,63,.80));
+            opacity: .92;
+            box-shadow: 0 1px 3px rgba(46,42,38,.18);
+            clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
+            pointer-events: none;
+        }
+        .ph.ph--frame-sulur::before { background: linear-gradient(135deg, rgba(175,153,219,.95), rgba(107,78,158,.80)); }
+        .ph.ph--frame-heart::before { background: linear-gradient(135deg, rgba(107,78,158,.94), rgba(87,62,134,.88)); }
+        .ph.ph--frame-lace::before { background: linear-gradient(135deg, rgba(217,195,154,.95), rgba(175,153,219,.85)); }
+        .ph.ph--frame-classic::before { background: linear-gradient(135deg, rgba(217,195,154,.95), rgba(169,134,63,.88)); }
+        .ph-media {
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+            background: var(--paper-2);
+            line-height: 0;
+        }
+        /* Muka foto ikut nisbah asli: potret tinggi, landskap lebar — tidak dipotong segi empat */
+        .ph-media img, .ph-media video {
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: contain;
+            display: block;
+        }
+        .ph-media video { background: #000; }
+
+        /* Ornamen bingkai: duduk pada sudut kad (bukan atas muka foto) */
+        .ph-orn {
+            position: absolute;
+            display: block;
+            pointer-events: none;
+            z-index: 2;
+            color: var(--plum);
+            filter: drop-shadow(0 1px 1px rgba(46,42,38,.10));
+        }
+        .ph-orn svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .ph-orn.tl { top: -9px;  left: -9px;  width: 36px; }
+        .ph-orn.tr { top: -9px;  right: -9px; width: 36px; transform: scaleX(-1); }
+        .ph-orn.bl { bottom: -7px; left: -9px;  width: 34px; transform: scaleY(-1); }
+        .ph-orn.br { bottom: -7px; right: -9px; width: 34px; transform: scale(-1,-1); }
+        .ph-orn.crown { top: -18px; left: 50%; width: 44px; transform: translateX(-50%); }
+        .ph-orn.side-l { top: 22px; left: -9px; width: 18px; }
+        .ph-orn.side-r { bottom: 58px; right: -9px; width: 18px; transform: rotate(180deg); }
+        .ph-orn.lace-top { top: 4px; left: 3px; right: 3px; width: auto; height: 6px; }
+        .ph-orn.lace-bot { bottom: 45px; left: 3px; right: 3px; width: auto; height: 5px; }
+        .ph-orn.sm { width: 13px; opacity: .62; }
+        .scatter .ph-orn { width: 22px; }
+        .scatter .ph-orn.crown { width: 28px; top: -12px; }
+
+        /* tulisan tangan di jalur bawah Polaroid */
+        .ph-tag {
+            position: absolute;
+            left: 11px; right: 11px; bottom: 11px;
+            display: block;
+            text-align: center;
+            font-family: var(--font-script);
+            font-size: 1.02rem;
+            line-height: 1.15;
+            letter-spacing: 0;
+            text-transform: none;
+            color: var(--ink);
+            margin: 0;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .ph-tag::before {
+            content: "";
+            display: block;
+            width: 26px; height: 1px;
+            margin: 0 auto 3px;
+            background: var(--gold-light);
+        }
+        .ph--frame-none .ph-tag {
+            position: static;
+            margin-top: 8px;
+            font-family: var(--font-heading);
+            font-size: .6rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+        .ph--frame-none .ph-tag::before { display: none; }
+
+        .ph .overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,.72));
+            padding: 8px;
+            color: #fff;
+            font-size: .68rem;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+        .ph:hover .overlay { opacity: 1; }
+
+        /* Gaya bingkai — semua berasaskan kad Polaroid; setiap gaya hanya menukar aksen */
+        .ph--frame-none { padding: 0; background: transparent; box-shadow: none; }
+        .ph--frame-none .ph-media { border-radius: 10px; }
+
+        /* Setiap gaya: jalur putih + garis aksen halus + ornamen sudut (plum/emas sahaja) */
+        .ph--frame-olive {                     /* Bunga */
+            box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px var(--gold-light), inset 0 0 0 6px #fff,
+                        0 1px 2px rgba(46,42,38,.10), 0 10px 24px rgba(46,42,38,.13);
+        }
+        .ph--frame-olive .ph-orn { color: var(--plum); }
+        .ph--frame-olive .ph-media { border: 1px solid rgba(169,134,63,.24); }
+
+        .ph--frame-sulur {                     /* Sulur */
+            box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(107,78,158,.34), inset 0 0 0 6px #fff,
+                        0 1px 2px rgba(46,42,38,.10), 0 10px 24px rgba(46,42,38,.13);
+        }
+        .ph--frame-sulur .ph-orn { color: var(--plum); opacity: .9; }
+        .ph--frame-sulur .ph-media { border: 1px solid var(--line); }
+
+        .ph--frame-classic {                   /* Emas */
+            box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px var(--gold), inset 0 0 0 5px #fff, inset 0 0 0 6px rgba(169,134,63,.45),
+                        0 1px 2px rgba(46,42,38,.10), 0 10px 24px rgba(46,42,38,.13);
+        }
+        .ph--frame-classic .ph-orn { color: var(--gold); }
+        .ph--frame-classic .ph-media { border: 1px solid var(--gold-light); }
+
+        .ph--frame-heart {                     /* Hati */
+            box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(107,78,158,.40), inset 0 0 0 6px #fff,
+                        0 1px 2px rgba(46,42,38,.10), 0 10px 24px rgba(46,42,38,.13);
+        }
+        .ph--frame-heart .ph-orn { color: var(--plum-strong); width: 22px; }
+        .ph--frame-heart .ph-orn.tl { top: -7px; left: -7px; }
+        .ph--frame-heart .ph-orn.tr { top: -7px; right: -7px; }
+        .ph--frame-heart .ph-orn.bl { bottom: -5px; left: -8px; }
+        .ph--frame-heart .ph-orn.br { bottom: -5px; right: -8px; }
+        .ph--frame-heart .ph-orn.sm { width: 11px; opacity: .5; }
+        .ph--frame-heart .ph-media { border: 1px solid var(--line); }
+
+        .ph--frame-lace {                      /* Renda */
+            box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px var(--gold-light), inset 0 0 0 6px #fff,
+                        0 1px 2px rgba(46,42,38,.10), 0 10px 24px rgba(46,42,38,.13);
+        }
+        .ph--frame-lace .ph-orn { color: var(--gold); opacity: .85; }
+        .ph--frame-lace .ph-media { border: 1px solid var(--line); }
+
+        .ph--frame-arch {                      /* Gerbang */
+            box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(169,134,63,.55), inset 0 0 0 6px #fff,
+                        0 1px 2px rgba(46,42,38,.10), 0 10px 24px rgba(46,42,38,.13);
+        }
+        .ph--frame-arch .ph-orn { color: var(--gold); }
+        /* pita washi dialih ke kiri supaya jambul emas di puncak tidak bertindih */
+        .ph.ph--frame-arch::before { left: 12%; width: 46px; transform: rotate(-4deg); }
+        .ph--frame-arch .ph-media { border: 1px solid rgba(169,134,63,.34); border-radius: 46% 46% 5px 5px / 30% 30% 4px 4px; }
+
+        .ph--frame-polaroid {                  /* Polaroid — kanonik, tanpa ornamen */ }
+
+        .ph--frame-botanical {                 /* Daun */
+            box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(169,134,63,.40), inset 0 0 0 6px #fff,
+                        0 1px 2px rgba(46,42,38,.10), 0 10px 24px rgba(46,42,38,.13);
+        }
+        .ph--frame-botanical .ph-orn { color: var(--plum); }
+        .ph--frame-botanical .ph-media { border: 1px solid var(--line); }
+
+        /* ── Galeri ───────────────────────────────────────────── */
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+
+        /* Butang kepala galeri: Mod Tayangan + muat turun ZIP (admin) */
+        .gallery-tools {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .gallery-tools .btn { gap: 9px; }
+        .dl-btn { display: none; }
+        body.admin-mode .dl-btn { display: inline-flex; }
+
+        .frame-bar, .edit-bar {
+            display: none;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 30px rgba(46,42,38,.05);
+        }
+        .frame-bar.active, .edit-bar.active { display: block; }
+        .frame-bar h3, .edit-bar h3 {
+            font-family: var(--font-heading);
+            font-size: .95rem;
+            color: var(--plum-strong);
+            margin-bottom: 11px;
+            text-align: center;
+        }
+        .frame-options { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+        .edit-grid { display: grid; gap: 9px; }
+        .edit-grid input {
+            width: 100%; padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: .85rem;
+            color: var(--ink);
+            background: var(--paper);
+        }
+        .save-btn {
+            margin-top: 11px; width: 100%;
+            background: linear-gradient(135deg, var(--plum), var(--plum-strong));
+            color: #fff;
+            border: none; padding: 12px; border-radius: 12px;
+            font-family: var(--font-body); font-size: .85rem; font-weight: 500; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(107,78,158,.22);
+        }
+
+        /* ── Muat naik ────────────────────────────────────────── */
+        .dropzone {
+            border: 1.5px dashed rgba(169,134,63,.50);
+            border-radius: 18px;
+            padding: 38px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(255,255,255,.62);
+            margin-bottom: 18px;
+            transition: all .3s;
+        }
+        .dropzone:hover, .dropzone.dragover { border-color: var(--plum); background: var(--paper); }
+        .dropzone i { font-size: 2.4rem; color: var(--gold); margin-bottom: 12px; }
+        .dropzone p { color: var(--muted); font-size: .86rem; line-height: 1.6; }
+
+        .preview-container { display: none; margin-bottom: 16px; }
+        .preview-container.active { display: block; }
+        .preview-img {
+            width: 100%; max-height: 230px; object-fit: contain;
+            border-radius: 14px; background: var(--paper-2);
+        }
+
+        .input-group { margin-bottom: 15px; }
+        .input-group label {
+            display: block; font-size: .78rem;
+            color: var(--muted); margin-bottom: 6px;
+        }
+        .input-group input, .input-group textarea {
+            width: 100%; padding: 13px 15px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            font-family: var(--font-body); font-size: .95rem;
+            color: var(--ink);
+            background: var(--card);
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--plum);
+            box-shadow: 0 0 0 3px rgba(107,78,158,.10);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--plum), var(--plum-strong));
+            color: #fff; border: none; padding: 15px;
+            border-radius: 999px;
+            font-family: var(--font-body); font-size: .95rem; font-weight: 500;
+            letter-spacing: .02em;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(107,78,158,.26);
+        }
+        .submit-btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+
+        .loading {
+            text-align: center; padding: 20px;
+            color: var(--muted); font-size: .85rem; cursor: pointer;
+        }
+
+        /* ── Tab bar ──────────────────────────────────────────── */
+        .tabbar {
+            position: fixed;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 100%; max-width: 480px;
+            display: flex;
+            background: rgba(251,248,243,.94);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--line);
+            z-index: 1500;
+            box-shadow: 0 -6px 20px rgba(46,42,38,.07);
+        }
+        .tab {
+            flex: 1; background: none; border: none;
+            padding: 11px 4px 13px;
+            font-family: var(--font-body); font-size: .66rem;
+            color: #A79C90;
+            cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 5px;
+            transition: color .2s;
+        }
+        .tab i { font-size: 1.05rem; }
+        .tab.active { color: var(--plum-strong); font-weight: 500; }
+
+        /* ── Lightbox ─────────────────────────────────────────── */
+        .lightbox {
+            display: none; position: fixed; inset: 0;
+            background: rgba(30,26,22,.95);
+            z-index: 3000;
+            justify-content: center; align-items: center;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-close {
+            position: absolute; top: 18px; right: 22px;
+            color: #fff; font-size: 2rem; cursor: pointer; z-index: 3001;
+        }
+        .lightbox-stage { max-width: min(90vw, 420px); max-height: 78vh; }
+        .lightbox-stage .ph { padding: 14px 14px 52px; }
+        .lightbox-stage .ph-media { aspect-ratio: auto; }
+        .lightbox-stage .ph-media img, .lightbox-stage .ph-media video {
+            width: 100%; height: auto; max-height: 60vh; object-fit: contain;
+        }
+        .lightbox-stage .ph-tag { left: 14px; right: 14px; bottom: 13px; font-size: 1.18rem; }
+        .lightbox-stage .ph-orn.tl { width: 28px; top: -7px; left: -7px; }
+        .lightbox-stage .ph-orn.br { width: 28px; bottom: -6px; right: -7px; }
+        .lightbox-info {
+            position: absolute; bottom: 22px; left: 20px; right: 20px;
+            color: #fff; text-align: center;
+        }
+        .lightbox-caption {
+            font-family: var(--font-heading);
+            font-size: .95rem; margin-bottom: 4px;
+        }
+        .lightbox-guest { font-size: .76rem; opacity: .72; }
+
+        /* ── Admin ────────────────────────────────────────────── */
+        .admin-toggle {
+            position: fixed; bottom: 86px; right: 18px;
+            background: linear-gradient(135deg, var(--plum), var(--plum-strong));
+            color: #fff;
+            border: none; width: 44px; height: 44px;
+            border-radius: 50%; font-size: 1rem; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(107,78,158,.38);
+            z-index: 1500;
+        }
+        .admin-bar {
+            display: none;
+            background: var(--plum-strong); color: #fff;
+            padding: 9px 16px; text-align: center;
+            font-size: .78rem; position: sticky; top: 0; z-index: 100;
+        }
+        .admin-bar.active { display: block; }
+
+        .delete-btn {
+            position: absolute; top: 5px; right: 5px;
+            background: rgba(87,62,134,.92); color: #fff;
+            border: none; width: 27px; height: 27px;
+            border-radius: 50%; font-size: .75rem;
+            cursor: pointer; display: none; z-index: 10;
+        }
+        .admin-mode .delete-btn { display: flex; align-items: center; justify-content: center; }
+
+        .login-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(46,42,38,.55);
+            z-index: 2500; justify-content: center; align-items: center;
+        }
+        .login-modal.active { display: flex; }
+        .login-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: 0 24px 60px rgba(46,42,38,.24);
+            padding: 28px; border-radius: 20px;
+            width: 90%; max-width: 320px; text-align: center;
+        }
+        .login-box h3 { font-family: var(--font-heading); color: var(--plum-strong); margin-bottom: 15px; }
+        .login-box input {
+            width: 100%; padding: 12px; border: 1px solid var(--line);
+            border-radius: 10px; font-family: var(--font-body);
+            margin-bottom: 14px; text-align: center;
+            background: var(--paper);
+        }
+        .login-box button {
+            width: 100%; background: linear-gradient(135deg, var(--plum), var(--plum-strong)); color: #fff;
+            border: none; padding: 12px; border-radius: 10px;
+            font-family: var(--font-body); cursor: pointer;
+        }
+
+        /* ── Footnote ─────────────────────────────────────────── */
+        .footer {
+            text-align: center;
+            padding: 50px 26px 58px;
+            background: transparent;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+        }
+        .footer .thanks { line-height: 1.7; }
+        .footer .arabic {
+            font-family: var(--font-arabic);
+            color: var(--plum-strong);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            line-height: 1.9;
+        }
+        .footer .names {
+            font-family: var(--font-script);
+            font-size: 2.2rem;
+            color: var(--plum-strong);
+            margin: 10px 0 2px;
+        }
+        .footer .date {
+            font-size: .76rem;
+            color: var(--gold);
+            letter-spacing: .08em;
+        }
+        .footer .thanks {
+            font-size: .78rem;
+            margin-top: 14px;
+            font-style: italic;
+            color: var(--muted);
+        }
+        .footer .rule {
+            width: 54px; height: 1px; margin: 16px auto;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+        }
+
+        /* ── Mod Tayangan (tayangan slaid penuh) ──────────────── */
+        .show {
+            display: none;
+            position: fixed; inset: 0;
+            z-index: 3400;
+            flex-direction: column;
+            color: var(--paper);
+            background:
+                radial-gradient(90% 55% at 50% 0%, rgba(87,62,134,.70), transparent 70%),
+                radial-gradient(85% 50% at 50% 100%, rgba(169,134,63,.22), transparent 70%),
+                var(--ink);
+            overflow: hidden;
+        }
+        .show.active { display: flex; animation: fadeIn .3s ease; }
+        .show-progress { height: 3px; background: rgba(255,255,255,.14); flex: 0 0 auto; }
+        .show-progress > i {
+            display: block; height: 100%; width: 100%;
+            transform-origin: left center; transform: scaleX(0);
+            background: linear-gradient(90deg, var(--gold-light), var(--plum-soft));
+        }
+        .show-top {
+            display: flex; align-items: center; gap: 12px;
+            padding: 16px 18px 4px;
+            flex: 0 0 auto;
+        }
+        .show-count {
+            font-family: var(--font-heading);
+            font-size: .9rem; letter-spacing: .06em;
+            color: var(--paper); opacity: .85;
+            min-width: 56px;
+            font-variant-numeric: tabular-nums;
+        }
+        .show-eyebrow {
+            flex: 1; font-size: .58rem; letter-spacing: .34em;
+            text-transform: uppercase; color: var(--gold-light);
+            text-align: center; opacity: .9;
+        }
+        .show-btn {
+            width: 44px; height: 44px; flex: 0 0 auto;
+            display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.24);
+            background: rgba(255,255,255,.07);
+            color: var(--paper);
+            font-size: .92rem; cursor: pointer;
+            transition: background .2s, border-color .2s, transform .2s var(--ease-out);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .show-btn:hover { background: rgba(255,255,255,.14); border-color: var(--gold-light); }
+        .show-btn:active { transform: scale(.94); }
+        .show-btn.primary {
+            background: linear-gradient(135deg, var(--plum), var(--plum-strong));
+            border-color: transparent;
+            box-shadow: 0 8px 22px rgba(87,62,134,.45);
+        }
+        .show-stage {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+            display: flex; align-items: center; justify-content: center;
+            padding: 4px 14px;
+        }
+        .show-tap {
+            position: absolute; top: 0; bottom: 0; width: 50%;
+            border: none; background: none; cursor: pointer;
+            z-index: 3; -webkit-tap-highlight-color: transparent;
+            padding: 0;
+        }
+        .show-tap.left { left: 0; }
+        .show-tap.right { right: 0; }
+        .show-frame { position: relative; z-index: 2; pointer-events: none; max-width: 100%; }
+        .show .ph {
+            --show-w: min(84vw, 320px);
+            width: var(--show-w);
+            padding: 12px 12px 54px;
+            transition: width .28s var(--ease-out);
+        }
+        .show .ph-media img, .show .ph-media video { max-height: none; }
+        .show .ph-tag { left: 12px; right: 12px; bottom: 12px; font-size: 1.32rem; }
+        .show .ph-orn.tl, .show .ph-orn.tr { width: 42px; top: -11px; }
+        .show .ph-orn.bl, .show .ph-orn.br { width: 40px; bottom: -9px; }
+        .show .ph-orn.crown { width: 52px; top: -21px; }
+        .show .ph-orn.side-l, .show .ph-orn.side-r { width: 22px; }
+        .show .ph--frame-heart .ph-orn { width: 30px; }
+        .show .ph--frame-heart .ph-orn.sm { width: 14px; }
+        .show .ph-orn.lace-top { height: 7px; }
+        .show .ph-orn.lace-bot { height: 6px; }
+        .show-guest {
+            align-self: center;
+            font-family: var(--font-heading);
+            font-size: .92rem; letter-spacing: .05em;
+            color: var(--gold-light);
+            text-align: center;
+            padding: 14px 24px 0;
+            max-width: 90vw;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            flex: 0 0 auto;
+        }
+        .show-guest:empty { display: none; }
+        .show-guest::before, .show-guest::after {
+            content: '·'; opacity: .55; margin: 0 9px;
+        }
+        .show-controls {
+            display: flex; align-items: center; justify-content: center; gap: 18px;
+            padding: 16px 18px 26px;
+            flex: 0 0 auto;
+        }
+        .show-hint {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            z-index: 3; color: var(--paper); opacity: .26; font-size: 1rem;
+            pointer-events: none;
+        }
+        .show-hint.l { left: 8px; }
+        .show-hint.r { right: 8px; }
+</style>
+</head>
+<body>
+
+    <!-- ══ HIASAN: daun · bunga · kelopak · rama-rama (gaya kad-nikah) ══ -->
+    <div class="garden" aria-hidden="true">
+<div class="leaves" aria-hidden="true"><span class="leaf L1" style="top:7%;left:6%;width:17px"><svg viewBox="0 0 32 32"><path d="M16 2C9 8 4 14 4 20a12 12 0 0 0 24 0c0-6-5-12-12-18z" fill="currentColor"/><path d="M16 5v22" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span><span class="leaf L2" style="top:19%;left:84%;width:22px"><svg viewBox="0 0 32 32"><path d="M16 2C9 8 4 14 4 20a12 12 0 0 0 24 0c0-6-5-12-12-18z" fill="currentColor"/><path d="M16 5v22" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span><span class="leaf L3" style="top:31%;left:14%;width:19px"><svg viewBox="0 0 32 32"><path d="M16 2C9 8 4 14 4 20a12 12 0 0 0 24 0c0-6-5-12-12-18z" fill="currentColor"/><path d="M16 5v22" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span><span class="leaf L4" style="top:44%;left:78%;width:24px"><svg viewBox="0 0 32 32"><path d="M16 2C9 8 4 14 4 20a12 12 0 0 0 24 0c0-6-5-12-12-18z" fill="currentColor"/><path d="M16 5v22" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span><span class="leaf L5" style="top:56%;left:9%;width:18px"><svg viewBox="0 0 32 32"><path d="M16 2C9 8 4 14 4 20a12 12 0 0 0 24 0c0-6-5-12-12-18z" fill="currentColor"/><path d="M16 5v22" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span><span class="leaf L6" style="top:68%;left:86%;width:21px"><svg viewBox="0 0 32 32"><path d="M16 2C9 8 4 14 4 20a12 12 0 0 0 24 0c0-6-5-12-12-18z" fill="currentColor"/><path d="M16 5v22" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span><span class="leaf L7" style="top:79%;left:22%;width:23px"><svg viewBox="0 0 32 32"><path d="M16 2C9 8 4 14 4 20a12 12 0 0 0 24 0c0-6-5-12-12-18z" fill="currentColor"/><path d="M16 5v22" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span><span class="leaf L8" style="top:90%;left:70%;width:17px"><svg viewBox="0 0 32 32"><path d="M16 2C9 8 4 14 4 20a12 12 0 0 0 24 0c0-6-5-12-12-18z" fill="currentColor"/><path d="M16 5v22" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg></span></div>
+<div class="flowers" aria-hidden="true"><span class="fl F1" style="top:3%;left:72%;width:17px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F2" style="top:9%;left:26%;width:14px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F3" style="top:15%;left:88%;width:19px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F4" style="top:22%;left:10%;width:16px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F5" style="top:29%;left:64%;width:13px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F6" style="top:36%;left:90%;width:18px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F7" style="top:43%;left:18%;width:15px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F8" style="top:50%;left:74%;width:20px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F9" style="top:57%;left:8%;width:14px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F10" style="top:63%;left:84%;width:17px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F11" style="top:70%;left:30%;width:13px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F12" style="top:77%;left:68%;width:19px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F13" style="top:84%;left:12%;width:15px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span><span class="fl F14" style="top:91%;left:80%;width:16px"><svg viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="7.5" r="5.2"/><circle cx="24.4" cy="13.6" r="5.2"/><circle cx="21.2" cy="23.2" r="5.2"/><circle cx="10.8" cy="23.2" r="5.2"/><circle cx="7.6" cy="13.6" r="5.2"/></g><circle cx="16" cy="16" r="4.1" fill="#EFCE86"/></svg></span></div>
+<div class="flutter" aria-hidden="true">
+    <span class="fslot" style="top:5%;left:3.5%;width:46px"><span class="bfly"><svg viewBox="0 0 64 52"><g class="wings">
+        <path d="M31 26C22 8 6 2 4 12c-3 12 12 19 27 17z" fill="#C9A8C0" stroke="#8E6F9E" stroke-width="1.6"/>
+        <path d="M31 27c-9 14-22 19-25 10-3-11 12-16 25-14z" fill="#B48FAE" stroke="#8E6F9E" stroke-width="1.6"/>
+        <path d="M33 26C42 8 58 2 60 12c3 12-12 19-27 17z" fill="#C9A8C0" stroke="#8E6F9E" stroke-width="1.6"/>
+        <path d="M33 27c9 14 22 19 25 10 3-11-12-16-25-14z" fill="#B48FAE" stroke="#8E6F9E" stroke-width="1.6"/></g>
+      <path d="M32 14c2 0 3 3 3 12s-1 12-3 12-3-3-3-12 1-12 3-12z" fill="#5B4A63"/>
+      <path d="M31 15c-3-4-7-6-9-5M33 15c3-4 7-6 9-5" fill="none" stroke="#5B4A63" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+    <span class="fslot" style="top:16%;left:89%;width:35px"><span class="bfly"><svg viewBox="0 0 64 52"><g class="wings">
+        <path d="M31 26C22 8 6 2 4 12c-3 12 12 19 27 17z" fill="#D8C08A" stroke="#A9863F" stroke-width="1.6"/>
+        <path d="M31 27c-9 14-22 19-25 10-3-11 12-16 25-14z" fill="#C2A468" stroke="#A9863F" stroke-width="1.6"/>
+        <path d="M33 26C42 8 58 2 60 12c3 12-12 19-27 17z" fill="#D8C08A" stroke="#A9863F" stroke-width="1.6"/>
+        <path d="M33 27c9 14 22 19 25 10 3-11-12-16-25-14z" fill="#C2A468" stroke="#A9863F" stroke-width="1.6"/></g>
+      <path d="M32 14c2 0 3 3 3 12s-1 12-3 12-3-3-3-12 1-12 3-12z" fill="#6B5730"/>
+      <path d="M31 15c-3-4-7-6-9-5M33 15c3-4 7-6 9-5" fill="none" stroke="#6B5730" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+    <span class="fslot" style="top:30%;left:4%;width:48px"><span class="bfly"><svg viewBox="0 0 64 52"><g class="wings">
+        <path d="M31 26C22 8 6 2 4 12c-3 12 12 19 27 17z" fill="#AFC0D9" stroke="#6C86AC" stroke-width="1.6"/>
+        <path d="M31 27c-9 14-22 19-25 10-3-11 12-16 25-14z" fill="#93A9C9" stroke="#6C86AC" stroke-width="1.6"/>
+        <path d="M33 26C42 8 58 2 60 12c3 12-12 19-27 17z" fill="#AFC0D9" stroke="#6C86AC" stroke-width="1.6"/>
+        <path d="M33 27c9 14 22 19 25 10 3-11-12-16-25-14z" fill="#93A9C9" stroke="#6C86AC" stroke-width="1.6"/></g>
+      <path d="M32 14c2 0 3 3 3 12s-1 12-3 12-3-3-3-12 1-12 3-12z" fill="#3F526E"/>
+      <path d="M31 15c-3-4-7-6-9-5M33 15c3-4 7-6 9-5" fill="none" stroke="#3F526E" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+    <span class="fslot" style="top:47%;left:88%;width:39px"><span class="bfly"><svg viewBox="0 0 64 52"><g class="wings">
+        <path d="M31 26C22 8 6 2 4 12c-3 12 12 19 27 17z" fill="#E7BDC7" stroke="#B87C8C" stroke-width="1.6"/>
+        <path d="M31 27c-9 14-22 19-25 10-3-11 12-16 25-14z" fill="#D19AA8" stroke="#B87C8C" stroke-width="1.6"/>
+        <path d="M33 26C42 8 58 2 60 12c3 12-12 19-27 17z" fill="#E7BDC7" stroke="#B87C8C" stroke-width="1.6"/>
+        <path d="M33 27c9 14 22 19 25 10 3-11-12-16-25-14z" fill="#D19AA8" stroke="#B87C8C" stroke-width="1.6"/></g>
+      <path d="M32 14c2 0 3 3 3 12s-1 12-3 12-3-3-3-12 1-12 3-12z" fill="#6E4650"/>
+      <path d="M31 15c-3-4-7-6-9-5M33 15c3-4 7-6 9-5" fill="none" stroke="#6E4650" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+    <span class="fslot" style="top:63%;left:3%;width:43px"><span class="bfly"><svg viewBox="0 0 64 52"><g class="wings">
+        <path d="M31 26C22 8 6 2 4 12c-3 12 12 19 27 17z" fill="#C9A8C0" stroke="#8E6F9E" stroke-width="1.6"/>
+        <path d="M31 27c-9 14-22 19-25 10-3-11 12-16 25-14z" fill="#B48FAE" stroke="#8E6F9E" stroke-width="1.6"/>
+        <path d="M33 26C42 8 58 2 60 12c3 12-12 19-27 17z" fill="#C9A8C0" stroke="#8E6F9E" stroke-width="1.6"/>
+        <path d="M33 27c9 14 22 19 25 10 3-11-12-16-25-14z" fill="#B48FAE" stroke="#8E6F9E" stroke-width="1.6"/></g>
+      <path d="M32 14c2 0 3 3 3 12s-1 12-3 12-3-3-3-12 1-12 3-12z" fill="#5B4A63"/>
+      <path d="M31 15c-3-4-7-6-9-5M33 15c3-4 7-6 9-5" fill="none" stroke="#5B4A63" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+    <span class="fslot" style="top:80%;left:90%;width:34px"><span class="bfly"><svg viewBox="0 0 64 52"><g class="wings">
+        <path d="M31 26C22 8 6 2 4 12c-3 12 12 19 27 17z" fill="#D8C08A" stroke="#A9863F" stroke-width="1.6"/>
+        <path d="M31 27c-9 14-22 19-25 10-3-11 12-16 25-14z" fill="#C2A468" stroke="#A9863F" stroke-width="1.6"/>
+        <path d="M33 26C42 8 58 2 60 12c3 12-12 19-27 17z" fill="#D8C08A" stroke="#A9863F" stroke-width="1.6"/>
+        <path d="M33 27c9 14 22 19 25 10 3-11-12-16-25-14z" fill="#C2A468" stroke="#A9863F" stroke-width="1.6"/></g>
+      <path d="M32 14c2 0 3 3 3 12s-1 12-3 12-3-3-3-12 1-12 3-12z" fill="#6B5730"/>
+      <path d="M31 15c-3-4-7-6-9-5M33 15c3-4 7-6 9-5" fill="none" stroke="#6B5730" stroke-width="1.4" stroke-linecap="round"/></svg></span></span>
+  </div>
+<div class="ambient" aria-hidden="true">
+    <span class="wisp w1"></span><span class="wisp w2"></span><span class="wisp w3"></span>
+    <span class="petal p1"><svg viewBox="0 0 24 24"><path d="M12 2c2.6 2.4 4 4.9 4 7.4 0 2.6-1.8 4.4-4 6.6-2.2-2.2-4-4-4-6.6C8 6.9 9.4 4.4 12 2z" fill="currentColor"/><path d="M12 16c1.7-1.6 3.6-2.4 6-2.4-.3 2.4-1.6 4-3.6 4.8L12 19.6l-2.4-.9c-2-.8-3.3-2.4-3.6-4.8 2.4 0 4.3.8 6 2.4z" fill="currentColor" opacity=".55"/></svg></span>
+    <span class="petal p2"><svg viewBox="0 0 24 24"><path d="M12 2c2.6 2.4 4 4.9 4 7.4 0 2.6-1.8 4.4-4 6.6-2.2-2.2-4-4-4-6.6C8 6.9 9.4 4.4 12 2z" fill="currentColor"/><path d="M12 16c1.7-1.6 3.6-2.4 6-2.4-.3 2.4-1.6 4-3.6 4.8L12 19.6l-2.4-.9c-2-.8-3.3-2.4-3.6-4.8 2.4 0 4.3.8 6 2.4z" fill="currentColor" opacity=".55"/></svg></span>
+    <span class="petal p3"><svg viewBox="0 0 24 24"><path d="M12 2c2.6 2.4 4 4.9 4 7.4 0 2.6-1.8 4.4-4 6.6-2.2-2.2-4-4-4-6.6C8 6.9 9.4 4.4 12 2z" fill="currentColor"/><path d="M12 16c1.7-1.6 3.6-2.4 6-2.4-.3 2.4-1.6 4-3.6 4.8L12 19.6l-2.4-.9c-2-.8-3.3-2.4-3.6-4.8 2.4 0 4.3.8 6 2.4z" fill="currentColor" opacity=".55"/></svg></span>
+    <span class="petal p4"><svg viewBox="0 0 24 24"><path d="M12 2c2.6 2.4 4 4.9 4 7.4 0 2.6-1.8 4.4-4 6.6-2.2-2.2-4-4-4-6.6C8 6.9 9.4 4.4 12 2z" fill="currentColor"/><path d="M12 16c1.7-1.6 3.6-2.4 6-2.4-.3 2.4-1.6 4-3.6 4.8L12 19.6l-2.4-.9c-2-.8-3.3-2.4-3.6-4.8 2.4 0 4.3.8 6 2.4z" fill="currentColor" opacity=".55"/></svg></span>
+    <span class="petal p5"><svg viewBox="0 0 24 24"><path d="M12 2c2.6 2.4 4 4.9 4 7.4 0 2.6-1.8 4.4-4 6.6-2.2-2.2-4-4-4-6.6C8 6.9 9.4 4.4 12 2z" fill="currentColor"/><path d="M12 16c1.7-1.6 3.6-2.4 6-2.4-.3 2.4-1.6 4-3.6 4.8L12 19.6l-2.4-.9c-2-.8-3.3-2.4-3.6-4.8 2.4 0 4.3.8 6 2.4z" fill="currentColor" opacity=".55"/></svg></span>
+    <span class="petal p7"><svg viewBox="0 0 24 24"><path d="M12 2c2.6 2.4 4 4.9 4 7.4 0 2.6-1.8 4.4-4 6.6-2.2-2.2-4-4-4-6.6C8 6.9 9.4 4.4 12 2z" fill="currentColor"/><path d="M12 16c1.7-1.6 3.6-2.4 6-2.4-.3 2.4-1.6 4-3.6 4.8L12 19.6l-2.4-.9c-2-.8-3.3-2.4-3.6-4.8 2.4 0 4.3.8 6 2.4z" fill="currentColor" opacity=".55"/></svg></span>
+    <span class="petal p8"><svg viewBox="0 0 24 24"><path d="M12 2c2.6 2.4 4 4.9 4 7.4 0 2.6-1.8 4.4-4 6.6-2.2-2.2-4-4-4-6.6C8 6.9 9.4 4.4 12 2z" fill="currentColor"/><path d="M12 16c1.7-1.6 3.6-2.4 6-2.4-.3 2.4-1.6 4-3.6 4.8L12 19.6l-2.4-.9c-2-.8-3.3-2.4-3.6-4.8 2.4 0 4.3.8 6 2.4z" fill="currentColor" opacity=".55"/></svg></span>
+    <span class="petal p6"><svg viewBox="0 0 24 24"><path d="M12 2c2.6 2.4 4 4.9 4 7.4 0 2.6-1.8 4.4-4 6.6-2.2-2.2-4-4-4-6.6C8 6.9 9.4 4.4 12 2z" fill="currentColor"/><path d="M12 16c1.7-1.6 3.6-2.4 6-2.4-.3 2.4-1.6 4-3.6 4.8L12 19.6l-2.4-.9c-2-.8-3.3-2.4-3.6-4.8 2.4 0 4.3.8 6 2.4z" fill="currentColor" opacity=".55"/></svg></span>
+  </div>
+    </div>
+
+
+    <div class="admin-bar" id="adminBar">
+        <i class="fas fa-user-shield"></i> Mod Admin
+        <button onclick="logoutAdmin()" style="background:#fff;color:var(--plum);border:none;padding:4px 10px;border-radius:6px;margin-left:10px;cursor:pointer;font-size:.72rem">Log Keluar</button>
+    </div>
+
+    <!-- ══ UTAMA ══════════════════════════════════════════ -->
+    <div class="view active" id="view-home">
+
+        <div class="hero">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+
+            <p class="eyebrow">Walimatulurus</p>
+
+            <h1 class="cover-names">
+                <span class="nm" id="heroGroom">Nazirul Haziq</span>
+                <span class="cover-amp">&amp;</span>
+                <span class="nm" id="heroBride">Jaynina</span>
+            </h1>
+
+            <p class="cover-date" id="heroDate">Tarikh akan diumumkan</p>
+            <span class="date-hijri" id="heroHijri"></span>
+            <p class="cover-venue" id="heroVenue"></p>
+
+            <div class="hero-cta">
+                <button class="btn btn-light" onclick="switchTab('upload')">
+                    <i class="fas fa-camera"></i> Ambil Gambar
+                </button>
+                <button class="btn btn-outline" onclick="switchTab('gallery')">
+                    <i class="fas fa-wand-magic-sparkles"></i> Lihat Galeri
+                </button>
+            </div>
+        </div>
+
+        <!-- Galeri Tetamu + pilih bingkai -->
+        <div class="section blush">
+            <h2 class="sec-title">Galeri Tetamu</h2>
+            <p class="sec-sub">
+                Setiap tetamu adalah jurugambar! Ambil gambar, pilih bingkai yang cantik,
+                dan kongsi ke galeri kami bersama.
+            </p>
+            <div class="fleuron" style="color:var(--gold)">❦</div>
+            <div class="frame-chips" id="frameChips"></div>
+            <button class="btn btn-maroon" onclick="switchTab('gallery')">
+                <i class="fas fa-door-open"></i> Masuk Galeri
+            </button>
+        </div>
+
+        <!-- Memori terkini — di bahagian bawah -->
+        <div class="section tint">
+            <h2 class="sec-title">Memori Terkini</h2>
+            <p class="sec-sub">Detik-detik indah yang dikongsi tetamu kami</p>
+            <div class="scatter" id="scatter"></div>
+        </div>
+
+        <div class="footer">
+            <div class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</div>
+            <div class="rule"></div>
+            <p class="thanks">Terima kasih kerana berkongsi memori bersama kami</p>
+        </div>
+    </div>
+
+    <!-- ══ MUAT NAIK ═══════════════════════════════════════ -->
+    <div class="view" id="view-upload">
+        <div class="section blush">
+            <h2 class="sec-title">Kongsi Memori Anda</h2>
+            <p class="sec-sub">Abadikan momen anda bersama kami</p>
+
+            <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Ketik untuk pilih foto atau video<br><small>Saiz maks: 50MB</small></p>
+            </div>
+            <input type="file" id="fileInput" accept="image/*,video/*" style="display:none" onchange="handleFile(this)">
+
+            <div class="preview-container" id="previewContainer">
+                <img id="previewImg" class="preview-img" src="" alt="Pratonton">
+            </div>
+
+            <div class="input-group">
+                <label>Nama Tetamu</label>
+                <input type="text" id="guestName" placeholder="Nama anda">
+            </div>
+
+            <div class="input-group">
+                <label>Ucapan</label>
+                <input type="text" id="ucapan" placeholder="Tulis ucapan anda...">
+            </div>
+
+            <div class="input-group">
+                <label>Pilih Bingkai</label>
+                <div class="frame-chips" id="uploadChips" style="margin:10px 0 0"></div>
+            </div>
+
+            <button class="submit-btn" id="submitBtn" onclick="uploadPhoto()" disabled>
+                <i class="fas fa-upload"></i> Muat Naik
+            </button>
+        </div>
+    </div>
+
+    <!-- ══ GALERI ══════════════════════════════════════════ -->
+    <div class="view" id="view-gallery">
+        <div class="section blush">
+            <h2 class="sec-title">Semua Memori</h2>
+            <p class="sec-sub"><span id="photoCount">0</span> foto · <span id="guestCount">0</span> tetamu</p>
+
+            <div class="gallery-tools">
+                <button class="btn btn-light" onclick="openShow()">
+                    <i class="fas fa-play"></i> Mod Tayangan
+                </button>
+                <button class="btn btn-outline dl-btn" id="downloadBtn" onclick="downloadZip()">
+                    <i class="fas fa-file-zipper"></i> Muat Turun Semua (ZIP)
+                </button>
+            </div>
+
+            <div class="edit-bar" id="editBar" style="margin-top:18px">
+                <h3><i class="fas fa-pen-to-square"></i> Maklumat Pasangan</h3>
+                <div class="edit-grid">
+                    <input type="text" id="editGroom" placeholder="Nama pengantin lelaki">
+                    <input type="text" id="editBride" placeholder="Nama pengantin perempuan">
+                    <input type="text" id="editDate" placeholder="Tarikh (cth: 15 November 2026)">
+                    <input type="text" id="editTime" placeholder="Masa (cth: 11:00 AM — 4:00 PM)">
+                    <input type="text" id="editHijri" placeholder="Tarikh Hijrah (pilihan)">
+                    <input type="text" id="editTagline" placeholder="Ayat (cth: Walimatulurus)">
+                    <input type="text" id="editVenue" placeholder="Tempat majlis">
+                    <input type="text" id="editInvite" placeholder="Ayat jemputan">
+                </div>
+                <button class="save-btn" onclick="saveCoupleInfo()">Simpan Maklumat</button>
+            </div>
+
+            <div class="frame-bar" id="frameBar" style="margin-top:18px">
+                <h3><i class="fas fa-leaf"></i> Bingkai Lalai</h3>
+                <div class="frame-options" id="frameOptions"></div>
+            </div>
+
+            <div id="gallery" class="gallery" style="margin-top:28px"></div>
+            <div class="loading" id="loading" style="display:none"></div>
+        </div>
+
+        <div class="footer">
+            <div class="rule"></div>
+            <p class="thanks">Terima kasih atas setiap memori</p>
+        </div>
+    </div>
+
+    <nav class="tabbar">
+        <button class="tab active" id="tab-home" onclick="switchTab('home')"><i class="fas fa-house"></i> Utama</button>
+        <button class="tab" id="tab-upload" onclick="switchTab('upload')"><i class="fas fa-camera"></i> Muat Naik</button>
+        <button class="tab" id="tab-gallery" onclick="switchTab('gallery')"><i class="fas fa-images"></i> Galeri</button>
+    </nav>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-stage" id="lightboxStage" onclick="event.stopPropagation()"></div>
+        <div class="lightbox-info">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+            <div class="lightbox-guest" id="lightboxGuest"></div>
+        </div>
+    </div>
+
+    <!-- ══ MOD TAYANGAN (slaid penuh untuk majlis) ══ -->
+    <div class="show" id="show" aria-hidden="true" role="dialog" aria-label="Mod Tayangan">
+        <div class="show-progress"><i id="showProgress"></i></div>
+        <div class="show-top">
+            <span class="show-count" id="showCount">1 / 1</span>
+            <span class="show-eyebrow">Memori Tetamu</span>
+            <button class="show-btn" onclick="closeShow()" aria-label="Tutup tayangan"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="show-stage" id="showStage">
+            <button class="show-tap left" onclick="showPrev()" aria-label="Sebelumnya"></button>
+            <button class="show-tap right" onclick="showNext()" aria-label="Seterusnya"></button>
+            <span class="show-hint l"><i class="fas fa-chevron-left"></i></span>
+            <span class="show-hint r"><i class="fas fa-chevron-right"></i></span>
+            <div class="show-frame" id="showFrame"></div>
+        </div>
+        <div class="show-guest" id="showGuest"></div>
+        <div class="show-controls">
+            <button class="show-btn" onclick="showPrev()" aria-label="Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+            <button class="show-btn primary" id="showPause" onclick="toggleShowPause()" aria-label="Jeda"><i class="fas fa-pause"></i></button>
+            <button class="show-btn" onclick="showNext()" aria-label="Seterusnya"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <button class="admin-toggle" onclick="toggleAdminLogin()"><i class="fas fa-lock"></i></button>
+
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <h3><i class="fas fa-lock"></i> Log Masuk Admin</h3>
+            <input type="password" id="adminPassword" placeholder="Kata laluan" onkeypress="if(event.key==='Enter')loginAdmin()">
+            <button onclick="loginAdmin()">Masuk</button>
+            <p style="margin-top:10px;color:var(--muted);font-size:.78rem;cursor:pointer" onclick="document.getElementById('loginModal').classList.remove('active')">Batal</p>
+        </div>
+    </div>
+
+    <script>
+        // API base: the gallery UI can live on Vercel while media + API stay on the NUC.
+        // When served from the NUC itself (LAN, tailscale, funnel) the base is same-origin ('').
+        const API_BASE = (() => {
+            const h = location.hostname;
+            const local = h === 'localhost' || h === '127.0.0.1' || h === '192.168.43.237' ||
+                          h === 'aoi-nuc7i7bnh.tail64edba.ts.net' || h.endsWith('.ts.net');
+            return local ? '' : 'https://aoi-nuc7i7bnh.tail64edba.ts.net:8443';
+        })();
+        let allPhotos = [];
+        let photosHasMore = false;
+        let selectedFile = null;
+        let isAdmin = false;
+        let adminToken = '';
+        let currentFrame = 'olive';
+        let uploadFrame = null;
+        let settings = {};
+
+        // Escape teks tetamu sebelum masuk ke HTML
+        const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+        ));
+
+        // Nama bingkai ikut istilah majlis (segerak dengan FRAME_STYLES di server.js)
+        const FRAME_STYLES = [
+            { id: 'olive',     label: 'Bunga' },
+            { id: 'sulur',     label: 'Sulur' },
+            { id: 'classic',   label: 'Emas' },
+            { id: 'heart',     label: 'Hati' },
+            { id: 'lace',      label: 'Renda' },
+            { id: 'arch',      label: 'Gerbang' },
+            { id: 'polaroid',  label: 'Polaroid' },
+            { id: 'botanical', label: 'Daun' },
+            { id: 'none',      label: 'Tiada' }
+        ];
+
+        // Ornamen — lukisan sendiri: palet plum/emas, strok 1.4 konsisten.
+        // Semua ornamen diletakkan pada sudut KAD (bukan atas muka foto).
+        const LEAF = 'M0 0C-4.8-3.4-5.6-9.4 0-13.5C5.6-9.4 4.8-3.4 0 0Z';
+
+        // Bunga — tangkai melengkung, tiga daun, sekuntum bunga lima kelopak.
+        const BUNGA = `<svg class="ph-orn" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+            <path d="M5 44C10 33 16 25 25 19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+            <g fill="currentColor" opacity=".9">
+                <path d="${LEAF}" transform="translate(10 32) rotate(-56) scale(.62)"/>
+                <path d="${LEAF}" transform="translate(18 25) rotate(56) scale(.56)"/>
+                <path d="${LEAF}" transform="translate(23 17) rotate(-46) scale(.46)"/>
+            </g>
+            <g fill="currentColor" opacity=".92">
+                <ellipse cx="31" cy="9" rx="3.1" ry="4.3"/>
+                <ellipse cx="31" cy="9" rx="3.1" ry="4.3" transform="rotate(72 31 15)"/>
+                <ellipse cx="31" cy="9" rx="3.1" ry="4.3" transform="rotate(144 31 15)"/>
+                <ellipse cx="31" cy="9" rx="3.1" ry="4.3" transform="rotate(216 31 15)"/>
+                <ellipse cx="31" cy="9" rx="3.1" ry="4.3" transform="rotate(288 31 15)"/>
+            </g>
+            <circle cx="31" cy="15" r="2.6" fill="var(--gold-light)"/>
+            <circle cx="31" cy="15" r="1" fill="var(--gold)"/>
+        </svg>`;
+
+        // Sulur — tangkai menjalar menuruni tepi kad, daun berselang-seli.
+        const SULUR = `<svg class="ph-orn" viewBox="0 0 22 112" aria-hidden="true" fill="none">
+            <path d="M11 2C4 12 18 20 11 31S4 49 11 60s7 18 0 29-7 18 0 21"
+                  stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <g fill="currentColor" opacity=".85">
+                <path d="${LEAF}" transform="translate(10 20) rotate(-58) scale(.52)"/>
+                <path d="${LEAF}" transform="translate(12 36) rotate(54) scale(.48)"/>
+                <path d="${LEAF}" transform="translate(10 52) rotate(-56) scale(.52)"/>
+                <path d="${LEAF}" transform="translate(12 68) rotate(52) scale(.48)"/>
+                <path d="${LEAF}" transform="translate(10 83) rotate(-54) scale(.5)"/>
+                <path d="${LEAF}" transform="translate(12 96) rotate(48) scale(.44)"/>
+            </g>
+            <circle cx="11" cy="105" r="2.4" fill="currentColor"/>
+        </svg>`;
+
+        // Emas — kurungan sudut berganda (garis halus seperti tepi kad jemputan).
+        const EMAS = `<svg class="ph-orn" viewBox="0 0 44 44" aria-hidden="true" fill="none"
+              stroke="currentColor" stroke-linecap="round">
+            <path d="M3 21V8a5 5 0 0 1 5-5h13" stroke-width="1.4"/>
+            <path d="M8.5 14v-3.5H12" stroke-width="1.1" opacity=".6"/>
+            <path d="M22 3h4M3 22v4" stroke-width="1.1" opacity=".55"/>
+        </svg>`;
+
+        // Hati — bentuk hati penuh, satu ukuran untuk semua.
+        const HATI = `<svg class="ph-orn" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.6C9.3 18.8 3 14.7 3 9.1 3 6.2 5.2 4 8 4c1.7 0 3.2.8 4 2.1C12.8 4.8 14.3 4 16 4c2.8 0 5 2.2 5 5.1 0 5.6-6.3 9.7-9 11.5z" fill="currentColor"/>
+        </svg>`;
+
+        // Renda — jalur skallop berulang; diregang mengikut lebar kad.
+        const RENDA = (() => {
+            let arcs = '';
+            for (let x = 0; x < 100; x += 8) arcs += `M${x} 9a4 4 0 0 1 8 0`;
+            return `<svg class="ph-orn" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"
+                  fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke">
+                <path d="${arcs}" vector-effect="non-scaling-stroke"/>
+                <path d="M0 10h100" stroke-width=".8" opacity=".45" vector-effect="non-scaling-stroke"/>
+            </svg>`;
+        })();
+
+        // Gerbang — jambul kecil di puncak gerbang (bunga + dua daun kembar).
+        const GERBANG = `<svg class="ph-orn" viewBox="0 0 56 28" aria-hidden="true" fill="none">
+            <path d="M28 27V14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M28 20c-6.5 0-11-3.4-13.4-8.6C21.2 11.6 25.6 14.4 28 20z" fill="currentColor" opacity=".9"/>
+            <path d="M28 20c6.5 0 11-3.4 13.4-8.6C34.8 11.6 30.4 14.4 28 20z" fill="currentColor" opacity=".9"/>
+            <circle cx="28" cy="6.6" r="2.8" fill="currentColor"/>
+        </svg>`;
+
+        // Daun — tangkai daun berpasangan, hujungnya putik emas.
+        const DAUN = `<svg class="ph-orn" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+            <path d="M4 44C12 34 22 22 38 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+            <g fill="currentColor" opacity=".9">
+                <path d="${LEAF}" transform="translate(13 32) rotate(-62) scale(.78)"/>
+                <path d="${LEAF}" transform="translate(16 29) rotate(58) scale(.68)"/>
+                <path d="${LEAF}" transform="translate(22 22) rotate(-58) scale(.68)"/>
+                <path d="${LEAF}" transform="translate(25 20) rotate(58) scale(.6)"/>
+                <path d="${LEAF}" transform="translate(32 13) rotate(-54) scale(.56)"/>
+            </g>
+            <circle cx="38" cy="9" r="2.2" fill="var(--gold)"/>
+        </svg>`;
+
+        function frameOf(photo) { return photo.frame || currentFrame || 'olive'; }
+
+        // Hanya satu ornamen setiap penjuru — tidak menutup muka foto.
+        function ornamentsFor(frame) {
+            const put = (svg, pos) => svg.replace('class="ph-orn"', `class="ph-orn ${pos}"`);
+            switch (frame) {
+                case 'olive':      return put(BUNGA, 'tl') + put(BUNGA, 'br');
+                case 'sulur':      return put(SULUR, 'side-l') + put(SULUR, 'side-r');
+                case 'classic':    return ['tl', 'tr', 'bl', 'br'].map(p => put(EMAS, p)).join('');
+                case 'heart':      return put(HATI, 'tl') + put(HATI, 'tr sm') + put(HATI, 'bl sm') + put(HATI, 'br');
+                case 'lace':       return put(RENDA, 'lace-top') + put(RENDA, 'lace-bot');
+                case 'arch':       return put(GERBANG, 'crown');
+                case 'botanical':  return put(DAUN, 'tl') + put(DAUN, 'br');
+                default:           return '';
+            }
+        }
+
+        function photoHTML(photo, big = false, plain = false) {
+            const frame = frameOf(photo);
+            const media = photo.type === 'video'
+                ? `<video src="${API_BASE + photo.url}" muted playsinline></video>`
+                : `<img src="${API_BASE + photo.url}" alt="${esc(photo.caption || photo.guestName || '')}" loading="lazy">`;
+            const del = plain ? '' : `<button class="delete-btn" onclick="event.stopPropagation();deletePhoto('${photo.id}')"><i class="fas fa-trash"></i></button>`;
+            const overlay = plain ? '' : `<div class="overlay"><i class="fas fa-user"></i> ${esc(photo.guestName || '')}</div>`;
+            const tag = `<span class="ph-tag">${esc(photo.caption || photo.guestName || '')}</span>`;
+
+            return `
+                <div class="ph ph--frame-${frame}"${big || plain ? '' : ` onclick="openLightbox('${photo.id}')"`}>
+                    <div class="ph-media">
+                        ${media}
+                        ${del}
+                        ${overlay}
+                    </div>
+                    ${ornamentsFor(frame)}
+                    ${tag}
+                </div>`;
+        }
+
+        // ── Tab ──────────────────────────────────────────────────
+        function switchTab(name) {
+            ['home', 'upload', 'gallery'].forEach(v => {
+                document.getElementById('view-' + v).classList.toggle('active', v === name);
+                document.getElementById('tab-' + v).classList.toggle('active', v === name);
+            });
+            if (name === 'gallery') renderGallery();
+            if (name === 'home') { renderScatter(); renderChips(); }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ── Memori terkini: 3 foto rawak, diputar, di bawah ──────
+        function renderScatter() {
+            const box = document.getElementById('scatter');
+            if (!allPhotos.length) {
+                box.innerHTML = '<p class="scatter-empty">Belum ada foto. Jadilah yang pertama berkongsi memori.</p>';
+                return;
+            }
+            const picks = [...allPhotos].sort(() => Math.random() - 0.5).slice(0, 3);
+            const angles = [-8, 0, 8];
+            box.innerHTML = picks.map((p, i) => {
+                const a = angles[i] !== undefined ? angles[i] : (Math.random() * 14 - 7);
+                return photoHTML(p, false, true).replace('class="ph ', `style="transform:rotate(${a}deg)" class="ph `);
+            }).join('');
+        }
+
+        // ── Chip bingkai (utama + muat naik) ─────────────────────
+        function chipHTML(f, active, cb) {
+            return `<button class="chip${active ? ' active' : ''}" data-frame="${f.id}" onclick="${cb}('${f.id}')">${f.label}</button>`;
+        }
+
+        function renderChips() {
+            document.getElementById('frameChips').innerHTML =
+                FRAME_STYLES.filter(f => f.id !== 'none').map(f => chipHTML(f, f.id === currentFrame, 'previewFrame')).join('');
+            const up = document.getElementById('uploadChips');
+            if (up) up.innerHTML = FRAME_STYLES.map(f => chipHTML(f, f.id === (uploadFrame || currentFrame), 'chooseUploadFrame')).join('');
+        }
+
+        // Ketik chip di halaman utama → pratonton semua foto dengan bingkai itu
+        function previewFrame(id) {
+            currentFrame = id;
+            renderChips();
+            renderScatter();
+            renderGallery();
+        }
+
+        // Ketik chip di tab muat naik → bingkai untuk foto ANAK yang akan dimuat naik
+        function chooseUploadFrame(id) {
+            uploadFrame = id;
+            renderChips();
+        }
+
+        // ── Tetapan ──────────────────────────────────────────────
+        async function loadSettings() {
+            try {
+                const res = await fetch(API_BASE + '/api/settings');
+                settings = await res.json() || {};
+                if (settings.frame) currentFrame = settings.frame;
+                applySettings();
+            } catch {}
+        }
+
+        function applySettings() {
+            const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ''; };
+            const g = settings.groom || 'Haziq';
+            const b = settings.bride || 'Jaynina';
+
+            set('heroGroom', g);
+            set('heroBride', b);
+            const heroD = document.getElementById('heroDate');
+            if (heroD) {
+                const bits = [settings.weddingDate, settings.weddingTime].filter(Boolean);
+                heroD.textContent = bits.length ? bits.join(' · ') : 'Tarikh akan diumumkan';
+            }
+
+            const hijri = document.getElementById('heroHijri');
+            if (settings.weddingDateHijri) { hijri.textContent = 'Bersamaan ' + settings.weddingDateHijri; hijri.style.display = 'block'; }
+            else hijri.style.display = 'none';
+
+            const venue = document.getElementById('heroVenue');
+            if (settings.venue) { venue.textContent = settings.venue; venue.style.display = 'block'; }
+            else venue.style.display = 'none';
+
+            document.title = `Walimatulurus ${g} & ${b} | Galeri Memori`;
+
+            if (isAdmin) fillEditForm();
+        }
+
+        function fillEditForm() {
+            const v = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+            v('editGroom', settings.groom); v('editBride', settings.bride);
+            v('editDate', settings.weddingDate); v('editTime', settings.weddingTime);
+            v('editHijri', settings.weddingDateHijri); v('editTagline', settings.tagline);
+            v('editVenue', settings.venue); v('editInvite', settings.inviteText);
+        }
+
+        // ── Foto ─────────────────────────────────────────────────
+        async function loadPhotos(page = 1) {
+            const loading = document.getElementById('loading');
+            loading.style.display = 'block';
+            loading.textContent = 'Memuatkan...';
+            loading.onclick = null;
+            try {
+                const res = await fetch(`${API_BASE}/api/photos?page=${page}&limit=40`);
+                const data = await res.json();
+                allPhotos = page === 1 ? data.photos : [...allPhotos, ...data.photos];
+                photosHasMore = !!data.hasMore;
+                renderGallery(); renderScatter(); updateStats();
+                if (data.hasMore) {
+                    loading.textContent = 'Muatkan lagi';
+                    loading.onclick = () => loadPhotos(page + 1);
+                } else loading.style.display = 'none';
+            } catch { loading.textContent = 'Gagal memuatkan foto'; }
+        }
+
+        function renderGallery() {
+            document.getElementById('gallery').innerHTML = allPhotos.map(p => photoHTML(p)).join('');
+        }
+
+        async function updateStats() {
+            document.getElementById('photoCount').textContent = allPhotos.length;
+            document.getElementById('guestCount').textContent = [...new Set(allPhotos.map(p => p.guestName))].length;
+        }
+
+        // ── Bingkai lalai (admin) ────────────────────────────────
+        function renderFrameOptions() {
+            document.getElementById('frameOptions').innerHTML = FRAME_STYLES.map(f =>
+                `<button class="chip${f.id === currentFrame ? ' active' : ''}" onclick="setFrame('${f.id}')">${f.label}</button>`).join('');
+        }
+
+        async function setFrame(frame) {
+            currentFrame = frame;
+            renderFrameOptions(); renderChips(); renderGallery(); renderScatter();
+            if (isAdmin) await saveSettings({ frame });
+        }
+
+        async function saveSettings(payload) {
+            try {
+                const res = await fetch(API_BASE + '/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminToken}` },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.settings) { settings = data.settings; applySettings(); }
+                return res.ok;
+            } catch { return false; }
+        }
+
+        async function saveCoupleInfo() {
+            const ok = await saveSettings({
+                groom: document.getElementById('editGroom').value.trim(),
+                bride: document.getElementById('editBride').value.trim(),
+                weddingDate: document.getElementById('editDate').value.trim(),
+                weddingTime: document.getElementById('editTime').value.trim(),
+                weddingDateHijri: document.getElementById('editHijri').value.trim(),
+                tagline: document.getElementById('editTagline').value.trim(),
+                venue: document.getElementById('editVenue').value.trim(),
+                inviteText: document.getElementById('editInvite').value.trim()
+            });
+            alert(ok ? 'Maklumat disimpan ✓' : 'Gagal menyimpan');
+        }
+
+        // ── Admin ────────────────────────────────────────────────
+        function toggleAdminLogin() {
+            if (isAdmin) logoutAdmin();
+            else { document.getElementById('loginModal').classList.add('active'); document.getElementById('adminPassword').focus(); }
+        }
+
+        async function loginAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            try {
+                const res = await fetch(API_BASE + '/api/admin/photos', { headers: { 'Authorization': `Bearer ${password}` } });
+                if (res.ok) {
+                    isAdmin = true; adminToken = password;
+                    document.getElementById('loginModal').classList.remove('active');
+                    document.getElementById('adminBar').classList.add('active');
+                    document.body.classList.add('admin-mode');
+                    document.getElementById('gallery').classList.add('admin-mode');
+                    document.getElementById('frameBar').classList.add('active');
+                    document.getElementById('editBar').classList.add('active');
+                    document.querySelector('.admin-toggle').innerHTML = '<i class="fas fa-unlock"></i>';
+                    document.getElementById('adminPassword').value = '';
+                    renderFrameOptions(); fillEditForm(); renderGallery();
+                } else alert('Kata laluan salah!');
+            } catch (err) { alert('Ralat: ' + err.message); }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false; adminToken = '';
+            document.getElementById('adminBar').classList.remove('active');
+            document.body.classList.remove('admin-mode');
+            document.getElementById('gallery').classList.remove('admin-mode');
+            document.getElementById('frameBar').classList.remove('active');
+            document.getElementById('editBar').classList.remove('active');
+            document.querySelector('.admin-toggle').innerHTML = '<i class="fas fa-lock"></i>';
+            renderGallery();
+        }
+
+        async function deletePhoto(id) {
+            if (!confirm('Padam foto ini?')) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/admin/photos/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${adminToken}` } });
+                if (res.ok) {
+                    allPhotos = allPhotos.filter(p => p.id !== id);
+                    renderGallery(); renderScatter(); updateStats();
+                } else alert('Gagal memadam');
+            } catch (err) { alert('Ralat: ' + err.message); }
+        }
+
+        // ── Muat naik ────────────────────────────────────────────
+        function handleFile(input) {
+            if (input.files && input.files[0]) {
+                selectedFile = input.files[0];
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('previewContainer').classList.add('active');
+                    document.getElementById('submitBtn').disabled = false;
+                };
+                reader.readAsDataURL(selectedFile);
+            }
+        }
+
+        async function uploadPhoto() {
+            if (!selectedFile) return;
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat naik...';
+
+            const fd = new FormData();
+            fd.append('photo', selectedFile);
+            fd.append('guestName', document.getElementById('guestName').value || 'Tanpa Nama');
+            fd.append('ucapan', document.getElementById('ucapan').value);
+            fd.append('frame', uploadFrame || currentFrame);
+
+            try {
+                const res = await fetch(API_BASE + '/api/upload', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (data.success) {
+                    allPhotos.unshift(data.photo);
+                    renderGallery(); renderScatter(); updateStats();
+                    selectedFile = null; uploadFrame = null;
+                    document.getElementById('previewContainer').classList.remove('active');
+                    document.getElementById('fileInput').value = '';
+                    document.getElementById('ucapan').value = '';
+                    switchTab('gallery');
+                    alert('Berjaya dimuat naik! 🎉');
+                }
+            } catch { alert('Gagal memuat naik. Sila cuba lagi.'); }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-upload"></i> Muat Naik';
+        }
+
+        // ── Lightbox ─────────────────────────────────────────────
+        function openLightbox(photoId) {
+            const photo = allPhotos.find(p => p.id === photoId);
+            if (!photo) return;
+            document.getElementById('lightboxStage').innerHTML = photoHTML(photo, true, true);
+            document.getElementById('lightboxCaption').textContent = photo.caption || '';
+            document.getElementById('lightboxGuest').textContent = `📸 ${photo.guestName || ''}`;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ── Mod Tayangan (slaid penuh untuk majlis) ─────────────
+        const SHOW_MS = 4000;
+        let showPhotos = [];
+        let showIndex = 0;
+        let showPaused = false;
+        let showElapsed = 0;
+        let showLast = 0;
+        let showRaf = 0;
+
+        // Semua halaman /api/photos — untuk galeri yang ramai tetamu.
+        async function fetchAllPhotos() {
+            let page = 1, out = [];
+            for (let guard = 0; guard < 100; guard++) {
+                const res = await fetch(`${API_BASE}/api/photos?page=${page}&limit=100`);
+                if (!res.ok) break;
+                const data = await res.json();
+                const batch = data.photos || [];
+                out = out.concat(batch);
+                if (!data.hasMore || !batch.length) break;
+                page++;
+            }
+            return out;
+        }
+
+        async function openShow() {
+            if (!allPhotos.length) { alert('Belum ada gambar untuk ditayangkan.'); return; }
+            const overlay = document.getElementById('show');
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            showPhotos = allPhotos.slice();
+            showIndex = 0;
+            showPaused = false;
+            const pauseBtn = document.getElementById('showPause');
+            pauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            pauseBtn.setAttribute('aria-label', 'Jeda');
+            renderShow();
+            startShowClock();
+
+            if (photosHasMore) {              // ambil halaman yang belum dimuatkan
+                try {
+                    const all = await fetchAllPhotos();
+                    if (all.length > showPhotos.length) {
+                        showPhotos = all;
+                        if (showIndex >= showPhotos.length) showIndex = 0;
+                        renderShow();
+                        startShowClock();
+                    }
+                } catch {}
+            }
+        }
+
+        function closeShow() {
+            document.getElementById('show').classList.remove('active');
+            document.getElementById('show').setAttribute('aria-hidden', 'true');
+            if (!document.getElementById('lightbox').classList.contains('active')) document.body.style.overflow = '';
+            cancelAnimationFrame(showRaf);
+            showRaf = 0;
+            showPhotos = [];
+        }
+
+        function renderShow() {
+            const p = showPhotos[showIndex];
+            if (!p) return;
+            document.getElementById('showFrame').innerHTML = photoHTML(p, true, true);
+            document.getElementById('showCount').textContent = `${showIndex + 1} / ${showPhotos.length}`;
+            document.getElementById('showGuest').textContent = p.guestName || '';
+            document.getElementById('showProgress').style.transform = 'scaleX(0)';
+            document.getElementById('showPause').style.visibility = showPhotos.length > 1 ? 'visible' : 'hidden';
+            showElapsed = 0;
+            showLast = 0;
+            fitShow();
+        }
+
+        // Saiz bingkai mengikut nisbah asli foto + ruang skrin.
+        function fitShow() {
+            const stage = document.getElementById('showStage');
+            const frame = stage.querySelector('.ph');
+            const el = frame && frame.querySelector('.ph-media img, .ph-media video');
+            if (!el) return;
+            const apply = () => {
+                const nw = el.tagName === 'IMG' ? el.naturalWidth : el.videoWidth;
+                const nh = el.tagName === 'IMG' ? el.naturalHeight : el.videoHeight;
+                if (!nw || !nh) return;
+                const padX = 24;                          // 2 x 12px padding kad
+                const availW = Math.max(140, stage.clientWidth - padX - 34);
+                const availH = Math.max(140, stage.clientHeight - 68 - padX - 10);
+                const ar = nw / nh;
+                let w = availW, h = w / ar;
+                if (h > availH) { h = availH; w = h * ar; }
+                frame.style.setProperty('--show-w', Math.round(w + padX) + 'px');
+            };
+            if (el.tagName === 'IMG') {
+                if (el.complete && el.naturalWidth) apply();
+                else el.addEventListener('load', apply, { once: true });
+            } else if (el.readyState >= 1) apply();
+            else el.addEventListener('loadedmetadata', apply, { once: true });
+        }
+
+        function showGo(i) {
+            if (!showPhotos.length) return;
+            showIndex = (i + showPhotos.length) % showPhotos.length;
+            renderShow();
+            startShowClock();
+        }
+        function showNext() { showGo(showIndex + 1); }
+        function showPrev() { showGo(showIndex - 1); }
+
+        function toggleShowPause() {
+            if (showPhotos.length < 2) return;
+            showPaused = !showPaused;
+            const b = document.getElementById('showPause');
+            b.innerHTML = `<i class="fas fa-${showPaused ? 'play' : 'pause'}"></i>`;
+            b.setAttribute('aria-label', showPaused ? 'Sambung' : 'Jeda');
+        }
+
+        function showLoop(ts) {
+            if (showPhotos.length > 1) {
+                if (!showPaused) {
+                    if (!showLast) showLast = ts;
+                    showElapsed += ts - showLast;
+                    showLast = ts;
+                    const p = Math.min(1, showElapsed / SHOW_MS);
+                    document.getElementById('showProgress').style.transform = `scaleX(${p})`;
+                    if (p >= 1) { showNext(); return; }   // showNext() menjadualkan semula
+                } else {
+                    showLast = ts;
+                }
+            }
+            showRaf = requestAnimationFrame(showLoop);
+        }
+        function startShowClock() {
+            cancelAnimationFrame(showRaf);
+            showLast = 0;
+            showRaf = requestAnimationFrame(showLoop);
+        }
+
+        // Papan kekunci: Anak panah kiri/kanan, Spasi (jeda), Esc (tutup)
+        document.addEventListener('keydown', (e) => {
+            const show = document.getElementById('show');
+            const lb = document.getElementById('lightbox');
+            if (lb.classList.contains('active') && e.key === 'Escape') { closeLightbox(); return; }
+            if (!show.classList.contains('active')) return;
+            if (e.key === 'ArrowRight') { e.preventDefault(); showNext(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); showPrev(); }
+            else if (e.key === 'Escape') { closeShow(); }
+            else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggleShowPause(); }
+        });
+
+        window.addEventListener('resize', () => {
+            if (document.getElementById('show').classList.contains('active')) fitShow();
+        });
+
+        // ── Muat turun ZIP (admin) ───────────────────────────────
+        async function downloadZip() {
+            if (!isAdmin) return;
+            const btn = document.getElementById('downloadBtn');
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyediakan ZIP...';
+            try {
+                const res = await fetch(API_BASE + '/api/admin/download', {
+                    headers: { 'Authorization': `Bearer ${adminToken}` }
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const blob = await res.blob();
+                const cd = res.headers.get('Content-Disposition') || '';
+                const m = /filename="?([^";]+)"?/i.exec(cd);
+                const name = m ? m[1] : 'wedding-gallery.zip';
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = name;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+            } catch (err) {
+                alert('Gagal memuat turun ZIP: ' + err.message);
+            }
+            btn.disabled = false;
+            btn.innerHTML = original;
+        }
+
+        const dropzone = document.getElementById('dropzone');
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault(); dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files[0]) {
+                document.getElementById('fileInput').files = e.dataTransfer.files;
+                handleFile(document.getElementById('fileInput'));
+            }
+        });
+
+        (async function init() {
+            await loadSettings();
+            renderFrameOptions(); renderChips();
+            await loadPhotos();
+        })();
+    </script>
+</body>
+</html>

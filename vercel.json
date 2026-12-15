@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/guest-galeri", "destination": "/guest-galeri/index.html" }
+  ]
+}
