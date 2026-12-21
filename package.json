@@ -1,0 +1,13 @@
+{
+  "name": "kad-nikah",
+  "version": "1.0.0",
+  "description": "Wedding invitation website with Vercel Analytics",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Static HTML site - open index.html in browser'",
+    "build": "echo 'No build step required for static site'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
