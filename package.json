@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "Ini adalah template undangan pernikahan digital berbasis web yang dibuat dalam **satu file HTML statis**. Desainnya modern, bersih, dan sepenuhnya responsif sehingga tampil baik di desktop maupun perangkat mobile.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nazirulhziq/kad-nikah.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nazirulhziq/kad-nikah/issues"
+  },
+  "homepage": "https://github.com/nazirulhziq/kad-nikah#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
+  }
+}
